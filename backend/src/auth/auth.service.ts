@@ -1,0 +1,37 @@
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import bcrypt from 'bcryptjs';
+import { PublicUser } from '../users/user.entity.js';
+import { UsersService } from '../users/users.service.js';
+import { JwtPayload } from './jwt-payload.js';
+
+@Injectable()
+export class AuthService {
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly jwtService: JwtService,
+  ) {}
+
+  async login(
+    emailOrUsername: string,
+    password: string,
+  ): Promise<{ accessToken: string; user: PublicUser }> {
+    const user = await this.usersService.findForLogin(emailOrUsername);
+    // Same error for "no such user" and "wrong password", so attackers
+    // cannot find out which accounts exist.
+    const ok = user && (await bcrypt.compare(password, user.passwordHash));
+    if (!user || !ok) {
+      throw new UnauthorizedException('Invalid login or password');
+    }
+
+    const payload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    };
+    return {
+      accessToken: await this.jwtService.signAsync(payload),
+      user: this.usersService.toPublic(user),
+    };
+  }
+}
