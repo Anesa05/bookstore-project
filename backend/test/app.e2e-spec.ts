@@ -1,21 +1,17 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { Test, TestingModule } from '@nestjs/testing';
+import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
-import { AppModule } from './../src/app.module.js';
+import { createTestApp } from './helpers.js';
 
 describe('Auth (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeAll(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
+    app = await createTestApp();
+  });
 
-    app = moduleFixture.createNestApplication();
-    app.setGlobalPrefix('api');
-    app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
-    await app.init();
+  afterAll(async () => {
+    await app.close();
   });
 
   it('rejects a wrong password', () =>
@@ -50,8 +46,4 @@ describe('Auth (e2e)', () => {
 
   it('blocks admin routes without a token', () =>
     request(app.getHttpServer()).get('/api/admin/users').expect(401));
-
-  afterAll(async () => {
-    await app.close();
-  });
 });

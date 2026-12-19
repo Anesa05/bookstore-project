@@ -2,7 +2,9 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module.js';
+import { AuthorsModule } from './authors/authors.module.js';
 import { databaseOptions } from './database/database-options.js';
+import { GenresModule } from './genres/genres.module.js';
 import { UsersModule } from './users/users.module.js';
 
 @Module({
@@ -19,6 +21,8 @@ import { UsersModule } from './users/users.module.js';
     }),
     UsersModule,
     AuthModule,
+    AuthorsModule,
+    GenresModule,
   ],
 })
 export class AppModule {}
