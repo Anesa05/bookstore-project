@@ -3,6 +3,8 @@ import { AuthProvider } from './auth/AuthContext'
 import { RequireAdmin } from './auth/RequireAdmin'
 import { AdminLayout } from './pages/AdminLayout'
 import { AuthorsPage } from './pages/AuthorsPage'
+import { BookFormPage } from './pages/BookFormPage'
+import { BooksPage } from './pages/BooksPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { GenresPage } from './pages/GenresPage'
@@ -25,7 +27,9 @@ export default function App() {
           >
             <Route index element={<DashboardPage />} />
             <Route path="users" element={<UsersPage />} />
-            <Route path="books" element={<ComingSoonPage title="Books" />} />
+            <Route path="books" element={<BooksPage />} />
+            <Route path="books/new" element={<BookFormPage />} />
+            <Route path="books/:id/edit" element={<BookFormPage />} />
             <Route path="authors" element={<AuthorsPage />} />
             <Route path="genres" element={<GenresPage />} />
             <Route path="orders" element={<ComingSoonPage title="Orders" />} />

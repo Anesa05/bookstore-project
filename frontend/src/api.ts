@@ -20,6 +20,37 @@ export interface Genre {
   name: string
 }
 
+export interface Book {
+  id: number
+  title: string
+  isbn: string
+  description: string | null
+  price: number
+  stock: number
+  lowStockThreshold: number
+  shelfLocation: string | null
+  coverUrl: string | null
+  publishedYear: number | null
+  authorId: number
+  genreId: number
+  author: Author
+  genre: Genre
+  createdAt: string
+}
+
+/** One page of results, as GET /api/books returns it. */
+export interface Page<T> {
+  items: T[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export const isLowStock = (b: Pick<Book, 'stock' | 'lowStockThreshold'>) => b.stock < b.lowStockThreshold
+
+export const formatPrice = (n: number) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(n)
+
 const TOKEN_KEY = 'bookstore.token'
 
 export const tokenStore = {

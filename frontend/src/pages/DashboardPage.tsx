@@ -7,7 +7,8 @@ const progress = [
   { done: true, text: 'Database migrations and demo data' },
   { done: true, text: 'Books, authors, genres and stock history (API)' },
   { done: true, text: 'Admin: authors and genres pages' },
-  { done: false, text: 'Admin: books and stock pages' },
+  { done: true, text: 'Admin: books pages' },
+  { done: false, text: 'Admin: stock page and low-stock alerts' },
   { done: false, text: 'Cart and checkout' },
   { done: false, text: 'Orders and reviews' },
 ]
