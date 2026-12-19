@@ -1,0 +1,30 @@
+import { useAuth } from '../auth/useAuth'
+
+const progress = [
+  { done: true, text: 'Backend (NestJS) and frontend (React) set up' },
+  { done: true, text: 'MySQL database connected' },
+  { done: true, text: 'Admin login with JWT and hashed passwords' },
+  { done: false, text: 'Books, authors and genres' },
+  { done: false, text: 'Cart and checkout' },
+  { done: false, text: 'Orders and reviews' },
+]
+
+export function DashboardPage() {
+  const { user } = useAuth()
+  return (
+    <>
+      <h1>Welcome, {user?.name}</h1>
+      <p className="muted">This is the admin panel. New sections appear here as we build them.</p>
+      <div className="card">
+        <h2>Build progress</h2>
+        <ul className="checklist">
+          {progress.map((p) => (
+            <li key={p.text} className={p.done ? 'done' : ''}>
+              {p.done ? '✅' : '⬜'} {p.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
