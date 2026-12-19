@@ -27,7 +27,9 @@ export class BookDto {
   title: string;
 
   // ISBN-10 or ISBN-13, hyphens allowed. The check digit is verified.
-  @IsISBN()
+  @IsISBN(undefined, {
+    message: 'ISBN is not valid: check the digits (10 or 13, hyphens allowed)',
+  })
   isbn: string;
 
   @IsOptional()
@@ -53,7 +55,10 @@ export class BookDto {
   shelfLocation?: string | null;
 
   @IsOptional()
-  @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
+  @IsUrl(
+    { protocols: ['http', 'https'], require_protocol: true },
+    { message: 'Cover URL must be a full web address (https://…)' },
+  )
   @MaxLength(500)
   coverUrl?: string | null;
 
