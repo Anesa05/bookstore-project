@@ -30,6 +30,7 @@ You need Node.js 22+ and a MySQL or MariaDB server (for example from XAMPP).
    cd backend
    cp .env.example .env      # then set JWT_SECRET to a long random string
    npm install --legacy-peer-deps
+   npm run seed              # optional: demo books, authors, genres and a demo customer
    npm run start:dev         # http://localhost:3000/api
    ```
    On start, the backend runs any new database migrations, then creates a demo admin if there is none.
@@ -45,8 +46,11 @@ You need Node.js 22+ and a MySQL or MariaDB server (for example from XAMPP).
 | Role  | Username | Password   |
 | ----- | -------- | ---------- |
 | Admin | `admin`  | `admin123` |
+| Customer | `customer` | `customer123` |
 
-You can also log in with the email `admin@bookstore.local`.
+You can also log in with the emails `admin@bookstore.local` and `customer@bookstore.local`. The demo customer is created by `npm run seed`.
+
+`npm run seed` adds 31 real books (with covers from Open Library), 26 authors and 8 genres. Some books are below their low-stock level on purpose. It is safe to run again: it only adds what is missing and never changes existing rows.
 
 ## API so far
 
