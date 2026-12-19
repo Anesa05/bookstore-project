@@ -32,7 +32,7 @@ You need Node.js 22+ and a MySQL or MariaDB server (for example from XAMPP).
    npm install --legacy-peer-deps
    npm run start:dev         # http://localhost:3000/api
    ```
-   On its first start, the backend creates the tables and a demo admin.
+   On start, the backend runs any new database migrations, then creates a demo admin if there is none.
 3. Frontend:
    ```bash
    cd frontend
@@ -55,6 +55,25 @@ You can also log in with the email `admin@bookstore.local`.
 | POST   | `/api/auth/login`  | Public | `{ login, password }` → JWT + user |
 | GET    | `/api/auth/me`     | Logged in | The current user                |
 | GET    | `/api/admin/users` | Admin  | List all users                     |
+
+## Database migrations
+
+The schema is changed only by TypeORM migrations in `backend/src/database/migrations/` (`synchronize` is off). The app runs pending migrations when it starts. You can also run them by hand:
+
+```bash
+cd backend
+npm run migration:run       # apply new migrations
+npm run migration:revert    # undo the last one
+npm run migration:show      # list them and whether each has run
+```
+
+After changing an entity, generate a migration from the difference, then add its class to `src/database/migrations/index.ts`:
+
+```bash
+npm run migration:generate -- src/database/migrations/AddBooks
+```
+
+XAMPP ships MariaDB, so `DB_TYPE` defaults to `mariadb`. Set `DB_TYPE=mysql` for a real MySQL server.
 
 ## Tests
 
