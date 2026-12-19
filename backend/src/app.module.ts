@@ -6,6 +6,7 @@ import { AuthorsModule } from './authors/authors.module.js';
 import { BooksModule } from './books/books.module.js';
 import { databaseOptions } from './database/database-options.js';
 import { GenresModule } from './genres/genres.module.js';
+import { StockModule } from './stock/stock.module.js';
 import { UsersModule } from './users/users.module.js';
 
 @Module({
@@ -25,6 +26,7 @@ import { UsersModule } from './users/users.module.js';
     AuthorsModule,
     GenresModule,
     BooksModule,
+    StockModule,
   ],
 })
 export class AppModule {}

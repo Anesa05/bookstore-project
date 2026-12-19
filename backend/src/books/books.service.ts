@@ -4,10 +4,12 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Not, Repository } from 'typeorm';
+import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
+import { DataSource, Not, Repository } from 'typeorm';
 import { Author } from '../authors/author.entity.js';
 import { Genre } from '../genres/genre.entity.js';
+import { StockReason } from '../stock/stock-movement.entity.js';
+import { StockService } from '../stock/stock.service.js';
 import { BookQueryDto, Page } from './book-query.dto.js';
 import { BookDto, CreateBookDto } from './book.dto.js';
 import { Book } from './book.entity.js';
@@ -18,6 +20,8 @@ const escapeLike = (text: string) => text.replace(/[\\%_]/g, '\\$&');
 @Injectable()
 export class BooksService {
   constructor(
+    @InjectDataSource() private readonly dataSource: DataSource,
+    private readonly stockService: StockService,
     @InjectRepository(Book) private readonly books: Repository<Book>,
     @InjectRepository(Author) private readonly authors: Repository<Author>,
     @InjectRepository(Genre) private readonly genres: Repository<Genre>,
@@ -78,16 +82,32 @@ export class BooksService {
     return book;
   }
 
-  async create(dto: CreateBookDto): Promise<Book> {
+  /**
+   * Creates the book with 0 copies, then logs the first stock as a DELIVERY,
+   * in one transaction, so the history adds up from the very first copy.
+   */
+  async create(dto: CreateBookDto, userId: number): Promise<Book> {
     const isbn = normalizeIsbn(dto.isbn);
     await this.assertValid(dto, isbn);
-    const book = await this.books.save(
-      this.books.create({
-        ...this.fields(dto, isbn),
-        stock: dto.stock ?? 0,
-      }),
-    );
-    return this.findOne(book.id);
+    const id = await this.dataSource.transaction(async (manager) => {
+      const book = await manager.save(
+        manager.create(Book, { ...this.fields(dto, isbn), stock: 0 }),
+      );
+      if (dto.stock) {
+        await this.stockService.adjust(
+          {
+            bookId: book.id,
+            change: dto.stock,
+            reason: StockReason.DELIVERY,
+            note: 'Initial stock',
+            userId,
+          },
+          manager,
+        );
+      }
+      return book.id;
+    });
+    return this.findOne(id);
   }
 
   async update(id: number, dto: BookDto): Promise<Book> {

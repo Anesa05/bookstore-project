@@ -2,7 +2,7 @@
 
 A full-stack online bookstore: a NestJS REST API with a MySQL database, and a React frontend.
 
-> Work in progress. So far: admin login (JWT, bcrypt, role-based access), an admin panel, database migrations, and the authors, genres and books API.
+> Work in progress. So far: admin login (JWT, bcrypt, role-based access), an admin panel, database migrations, the authors, genres and books API, and stock history with low-stock alerts.
 
 ## Tech stack
 
@@ -66,6 +66,9 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 | GET    | `/api/books?search=&genre=&minPrice=&maxPrice=&sort=&page=&pageSize=` | Public | Search, filter, sort (`title`, `price_asc`, `price_desc`, `newest`) and page the catalog → `{ items, total, page, pageSize }` |
 | GET    | `/api/books/:id` | Public | One book with its author and genre |
 | POST / PUT / DELETE | `/api/books`, `/api/books/:id` | Admin | Create (with first stock), replace (stock is kept) or delete a book |
+| POST   | `/api/admin/books/:id/stock` | Admin | Log a stock change `{ change, reason, note }` (reason `DELIVERY`, `CORRECTION` or `RETURN`). Stock never goes below 0 (409) |
+| GET    | `/api/admin/books/:id/stock-movements` | Admin | A book's stock history: change, stock after, reason, note, who and when |
+| GET    | `/api/admin/books/low-stock` | Admin | Books below their low-stock level |
 
 ## Database migrations
 

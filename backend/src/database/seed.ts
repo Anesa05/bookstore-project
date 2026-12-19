@@ -6,6 +6,8 @@ import { AppModule } from '../app.module.js';
 import { Author } from '../authors/author.entity.js';
 import { Book } from '../books/book.entity.js';
 import { Genre } from '../genres/genre.entity.js';
+import { StockReason } from '../stock/stock-movement.entity.js';
+import { StockService } from '../stock/stock.service.js';
 import { Role, User } from '../users/user.entity.js';
 import { coverUrl, seedAuthors, seedBooks, seedGenres } from './seed-data.js';
 
@@ -29,7 +31,12 @@ async function seed(): Promise<void> {
     await app.get(DataSource).transaction(async (manager) => {
       const genres = await ensureGenres(manager);
       const authors = await ensureAuthors(manager);
-      const added = await ensureBooks(manager, genres, authors);
+      const added = await ensureBooks(
+        manager,
+        genres,
+        authors,
+        app.get(StockService),
+      );
       const customer = await ensureCustomer(manager);
       logger.log(
         `Done: ${added} new book(s), ${seedBooks.length} in the demo set. ` +
@@ -69,8 +76,10 @@ async function ensureBooks(
   m: EntityManager,
   genres: Map<string, Genre>,
   authors: Map<string, Author>,
+  stock: StockService,
 ): Promise<number> {
   const repo = m.getRepository(Book);
+  const admin = await m.getRepository(User).findOneBy({ role: Role.ADMIN });
   let added = 0;
   for (const b of seedBooks) {
     if (await repo.existsBy({ isbn: b.isbn })) continue;
@@ -81,13 +90,14 @@ async function ensureBooks(
         `Seed data error: unknown author or genre in "${b.title}"`,
       );
     }
-    await repo.save(
+    // Like the API: start at 0, then log the first stock as a delivery
+    const book = await repo.save(
       repo.create({
         title: b.title,
         isbn: b.isbn,
         description: b.description,
         price: b.price,
-        stock: b.stock,
+        stock: 0,
         lowStockThreshold: 5,
         shelfLocation: b.shelf,
         coverUrl: coverUrl(b.isbn),
@@ -96,6 +106,18 @@ async function ensureBooks(
         genreId: genre.id,
       }),
     );
+    if (b.stock > 0) {
+      await stock.adjust(
+        {
+          bookId: book.id,
+          change: b.stock,
+          reason: StockReason.DELIVERY,
+          note: 'Initial stock (seed)',
+          userId: admin?.id ?? null,
+        },
+        m,
+      );
+    }
     added++;
   }
   return added;

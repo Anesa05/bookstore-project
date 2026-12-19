@@ -11,6 +11,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { AdminOnly } from '../auth/admin-only.decorator.js';
+import { CurrentUser } from '../auth/current-user.decorator.js';
+import type { JwtPayload } from '../auth/jwt-payload.js';
 import { BookQueryDto, Page } from './book-query.dto.js';
 import { BookDto, CreateBookDto } from './book.dto.js';
 import { Book } from './book.entity.js';
@@ -33,8 +35,11 @@ export class BooksController {
 
   @Post()
   @AdminOnly()
-  create(@Body() dto: CreateBookDto): Promise<Book> {
-    return this.booksService.create(dto);
+  create(
+    @Body() dto: CreateBookDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<Book> {
+    return this.booksService.create(dto, user.sub);
   }
 
   @Put(':id')
