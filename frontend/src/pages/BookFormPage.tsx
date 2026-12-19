@@ -197,7 +197,9 @@ export function BookFormPage() {
             <div className="field-note">
               <span>Copies in stock</span>
               <strong>{book?.stock}</strong>
-              <span className="muted small">Change stock from the book's stock history.</span>
+              <Link className="small" to={`/admin/books/${id}/stock`}>
+                Log a delivery or correction →
+              </Link>
             </div>
           )}
           <label>

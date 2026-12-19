@@ -1,4 +1,5 @@
 import { useAuth } from '../auth/useAuth'
+import { LowStockCard } from '../components/LowStockCard'
 
 const progress = [
   { done: true, text: 'Backend (NestJS) and frontend (React) set up' },
@@ -8,7 +9,7 @@ const progress = [
   { done: true, text: 'Books, authors, genres and stock history (API)' },
   { done: true, text: 'Admin: authors and genres pages' },
   { done: true, text: 'Admin: books pages' },
-  { done: false, text: 'Admin: stock page and low-stock alerts' },
+  { done: true, text: 'Admin: stock page and low-stock alerts' },
   { done: false, text: 'Cart and checkout' },
   { done: false, text: 'Orders and reviews' },
 ]
@@ -19,6 +20,7 @@ export function DashboardPage() {
     <>
       <h1>Welcome, {user?.name}</h1>
       <p className="muted">This is the admin panel. New sections appear here as we build them.</p>
+      <LowStockCard />
       <div className="card">
         <h2>Build progress</h2>
         <ul className="checklist">

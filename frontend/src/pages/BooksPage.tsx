@@ -108,6 +108,9 @@ export function BooksPage() {
                       )}
                     </td>
                     <td className="right row-actions">
+                      <Link className="button secondary small-btn" to={`/admin/books/${b.id}/stock`}>
+                        Stock
+                      </Link>
                       <Link className="button secondary small-btn" to={`/admin/books/${b.id}/edit`}>
                         Edit
                       </Link>

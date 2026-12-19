@@ -51,6 +51,19 @@ export const isLowStock = (b: Pick<Book, 'stock' | 'lowStockThreshold'>) => b.st
 export const formatPrice = (n: number) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(n)
 
+export type StockReason = 'DELIVERY' | 'SALE' | 'CORRECTION' | 'RETURN'
+
+/** One row of a book's stock history. */
+export interface StockMovement {
+  id: number
+  change: number
+  stockAfter: number
+  reason: StockReason
+  note: string | null
+  createdAt: string
+  user: { id: number; name: string } | null
+}
+
 const TOKEN_KEY = 'bookstore.token'
 
 export const tokenStore = {
