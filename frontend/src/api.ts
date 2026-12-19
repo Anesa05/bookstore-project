@@ -9,6 +9,17 @@ export interface User {
   createdAt: string
 }
 
+export interface Author {
+  id: number
+  name: string
+  bio: string | null
+}
+
+export interface Genre {
+  id: number
+  name: string
+}
+
 const TOKEN_KEY = 'bookstore.token'
 
 export const tokenStore = {
@@ -41,5 +52,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     const msg = Array.isArray(body.message) ? body.message.join(', ') : body.message
     throw new ApiError(res.status, msg ?? res.statusText)
   }
+  // 204 No Content (e.g. after a DELETE) has no body to parse
+  if (res.status === 204) return undefined as T
   return res.json() as Promise<T>
 }

@@ -56,6 +56,25 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); }
 th { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
 
+/* Forms in the admin pages */
+.form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 500; }
+.form input, .form textarea, .form select {
+  padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff;
+}
+.form input:focus, .form textarea:focus, .form select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.actions { display: flex; gap: 0.5rem; }
+button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+button.secondary:hover { background: #f3f1ec; }
+button.danger { background: #fff; color: #b42318; border: 1px solid #f1c9c4; }
+button.danger:hover { background: #fdf0ee; }
+button.small-btn { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+.right { text-align: right; }
+.nowrap { white-space: nowrap; }
+.row-actions { white-space: nowrap; }
+.row-actions button + button { margin-left: 0.4rem; }
+tr.selected td { background: #fbf6ef; }
+
 @media (max-width: 700px) {
   .admin { grid-template-columns: 1fr; }
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }

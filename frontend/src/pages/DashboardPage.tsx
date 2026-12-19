@@ -4,7 +4,10 @@ const progress = [
   { done: true, text: 'Backend (NestJS) and frontend (React) set up' },
   { done: true, text: 'MySQL database connected' },
   { done: true, text: 'Admin login with JWT and hashed passwords' },
-  { done: false, text: 'Books, authors and genres' },
+  { done: true, text: 'Database migrations and demo data' },
+  { done: true, text: 'Books, authors, genres and stock history (API)' },
+  { done: true, text: 'Admin: authors and genres pages' },
+  { done: false, text: 'Admin: books and stock pages' },
   { done: false, text: 'Cart and checkout' },
   { done: false, text: 'Orders and reviews' },
 ]

@@ -3,9 +3,11 @@ import { useAuth } from '../auth/useAuth'
 
 const links = [
   { to: '/admin', label: 'Dashboard', end: true },
-  { to: '/admin/users', label: 'Users' },
   { to: '/admin/books', label: 'Books', soon: true },
+  { to: '/admin/authors', label: 'Authors' },
+  { to: '/admin/genres', label: 'Genres' },
   { to: '/admin/orders', label: 'Orders', soon: true },
+  { to: '/admin/users', label: 'Users' },
 ]
 
 export function AdminLayout() {
