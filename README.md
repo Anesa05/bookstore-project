@@ -2,7 +2,7 @@
 
 A full-stack online bookstore: a NestJS REST API with a MySQL database, and a React frontend.
 
-> Work in progress. So far: admin login (JWT, bcrypt, role-based access), an admin panel, database migrations, and the authors and genres API.
+> Work in progress. So far: admin login (JWT, bcrypt, role-based access), an admin panel, database migrations, and the authors, genres and books API.
 
 ## Tech stack
 
@@ -59,6 +59,9 @@ You can also log in with the email `admin@bookstore.local`.
 | POST / PUT / DELETE | `/api/authors`, `/api/authors/:id` | Admin | Create, replace or delete an author |
 | GET    | `/api/genres`, `/api/genres/:id` | Public | List genres, or get one |
 | POST / PUT / DELETE | `/api/genres`, `/api/genres/:id` | Admin | Create, rename or delete a genre (409 if the name is taken) |
+| GET    | `/api/books?search=&genre=&minPrice=&maxPrice=&sort=&page=&pageSize=` | Public | Search, filter, sort (`title`, `price_asc`, `price_desc`, `newest`) and page the catalog → `{ items, total, page, pageSize }` |
+| GET    | `/api/books/:id` | Public | One book with its author and genre |
+| POST / PUT / DELETE | `/api/books`, `/api/books/:id` | Admin | Create (with first stock), replace (stock is kept) or delete a book |
 
 ## Database migrations
 

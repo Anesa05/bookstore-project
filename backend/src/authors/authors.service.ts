@@ -1,6 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { Book } from '../books/book.entity.js';
 import { AuthorDto } from './author.dto.js';
 import { Author } from './author.entity.js';
 
@@ -8,6 +13,7 @@ import { Author } from './author.entity.js';
 export class AuthorsService {
   constructor(
     @InjectRepository(Author) private readonly authors: Repository<Author>,
+    @InjectRepository(Book) private readonly books: Repository<Book>,
   ) {}
 
   findAll(): Promise<Author[]> {
@@ -35,6 +41,12 @@ export class AuthorsService {
 
   async remove(id: number): Promise<void> {
     const author = await this.findOne(id);
+    const bookCount = await this.books.countBy({ authorId: id });
+    if (bookCount > 0) {
+      throw new ConflictException(
+        `Cannot delete: author still has ${bookCount} book(s)`,
+      );
+    }
     await this.authors.remove(author);
   }
 }

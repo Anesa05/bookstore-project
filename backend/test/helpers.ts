@@ -59,3 +59,14 @@ export async function createCustomer(
 
 /** A unique suffix, so test data never clashes with real data. */
 export const uniq = () => `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+
+/** A random ISBN-13 with a correct check digit (978 prefix). */
+export function randomIsbn13(): string {
+  const digits = `978${Math.floor(Math.random() * 1e9)
+    .toString()
+    .padStart(9, '0')}`;
+  const sum = digits
+    .split('')
+    .reduce((acc, d, i) => acc + Number(d) * (i % 2 === 0 ? 1 : 3), 0);
+  return digits + ((10 - (sum % 10)) % 10);
+}

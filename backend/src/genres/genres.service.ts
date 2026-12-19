@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Not, Repository } from 'typeorm';
+import { Book } from '../books/book.entity.js';
 import { GenreDto } from './genre.dto.js';
 import { Genre } from './genre.entity.js';
 
@@ -12,6 +13,7 @@ import { Genre } from './genre.entity.js';
 export class GenresService {
   constructor(
     @InjectRepository(Genre) private readonly genres: Repository<Genre>,
+    @InjectRepository(Book) private readonly books: Repository<Book>,
   ) {}
 
   findAll(): Promise<Genre[]> {
@@ -40,6 +42,12 @@ export class GenresService {
 
   async remove(id: number): Promise<void> {
     const genre = await this.findOne(id);
+    const bookCount = await this.books.countBy({ genreId: id });
+    if (bookCount > 0) {
+      throw new ConflictException(
+        `Cannot delete: genre still has ${bookCount} book(s)`,
+      );
+    }
     await this.genres.remove(genre);
   }
 
