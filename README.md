@@ -118,7 +118,18 @@ XAMPP ships MariaDB, so `DB_TYPE` defaults to `mariadb`. Set `DB_TYPE=mysql` for
 
 ## Tests
 
+The end-to-end tests start the real API against the real database (MySQL must be running). Each test creates its own data and removes it afterwards.
+
 ```bash
 cd backend
-npm run test:e2e
+npm test              # unit tests (payments, status flows, totals, validation)
+npm run test:e2e      # end-to-end API tests
+npm run test:e2e:cov  # the same, with a coverage report
+
+cd ../frontend
+npm test              # unit tests (card form helpers)
 ```
+
+What the end-to-end tests cover: login and sign-up, the catalog and filters, books, authors and genres, the stock history, the cart, checkout with the demo payment, admin orders and their status flows, walk-in sales, reviews, the dashboard numbers, and error responses. They include race tests: two buyers for the last copy, two admins cancelling the same order, and two reviews or two books with the same ISBN sent at once.
+
+Coverage of the backend from the end-to-end tests: about **97% of lines**.
