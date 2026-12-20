@@ -74,6 +74,20 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 | POST   | `/api/cart` | Logged in | `{ bookId, quantity? }` add a book (merges with the same book; never more than the stock: 409) |
 | PATCH  | `/api/cart/:itemId` | Logged in | `{ quantity }` change a quantity |
 | DELETE | `/api/cart/:itemId` | Logged in | Remove an item |
+| POST   | `/api/orders` | Logged in | Checkout: `{ fulfillment, shippingAddress?, payment }` (fulfillment `DELIVERY` or `PICKUP`) turns the cart into an order. 402 if the card is declined, 409 if a book sold out |
+| GET    | `/api/orders`, `/api/orders/:id` | Logged in | My orders, or one of them |
+
+## Demo payment
+
+There is no real payment provider and no API key. A small `PaymentsService` checks the card like a real one would (Luhn check digit, expiry date) and then:
+
+| Card number | Result |
+| --- | --- |
+| `4242 4242 4242 4242` | Accepted (any future expiry, any 3-digit CVC, any name) |
+| `4000 0000 0000 0002` | Declined (HTTP 402) |
+| Any other valid card number | Refused with "Demo mode" (HTTP 402) |
+
+Only the card brand and the last 4 digits are saved on the order. The full number and the CVC are never stored or logged.
 
 ## Database migrations
 
