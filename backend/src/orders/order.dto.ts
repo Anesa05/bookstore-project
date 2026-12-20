@@ -101,6 +101,10 @@ export interface OrderView {
   paymentBrand: string | null;
   paymentLast4: string | null;
   createdAt: Date;
+  /** Admin views only: who placed it (null for walk-in sales). */
+  customer?: { id: number; name: string; email: string } | null;
+  /** Admin views only: the statuses this order can move to next. */
+  nextStatuses?: OrderStatus[];
   items: {
     id: number;
     bookId: number;

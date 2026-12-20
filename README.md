@@ -76,6 +76,9 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 | DELETE | `/api/cart/:itemId` | Logged in | Remove an item |
 | POST   | `/api/orders` | Logged in | Checkout: `{ fulfillment, shippingAddress?, payment }` (fulfillment `DELIVERY` or `PICKUP`) turns the cart into an order. 402 if the card is declined, 409 if a book sold out |
 | GET    | `/api/orders`, `/api/orders/:id` | Logged in | My orders, or one of them |
+| GET    | `/api/admin/orders?status=&channel=&search=&page=` | Admin | All orders, newest first. `search` is an order number or a customer name/email. Each order lists its `nextStatuses` |
+| GET    | `/api/admin/orders/:id` | Admin | One order with the customer |
+| PATCH  | `/api/admin/orders/:id` | Admin | `{ status }`. Delivery: pending → shipped → delivered. Pickup: pending → ready for pickup → picked up. Cancel while the books are still in the shop; this puts them back in stock |
 
 ## Demo payment
 

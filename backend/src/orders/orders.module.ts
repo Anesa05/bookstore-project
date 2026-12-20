@@ -5,6 +5,8 @@ import { PaymentsModule } from '../payments/payments.module.js';
 import { StockModule } from '../stock/stock.module.js';
 import { Order } from './order.entity.js';
 import { OrderItem } from './order-item.entity.js';
+import { AdminOrdersController } from './admin-orders.controller.js';
+import { AdminOrdersService } from './admin-orders.service.js';
 import { OrdersController } from './orders.controller.js';
 import { OrdersService } from './orders.service.js';
 
@@ -15,8 +17,8 @@ import { OrdersService } from './orders.service.js';
     StockModule,
     PaymentsModule,
   ],
-  controllers: [OrdersController],
-  providers: [OrdersService],
+  controllers: [OrdersController, AdminOrdersController],
+  providers: [OrdersService, AdminOrdersService],
   exports: [OrdersService],
 })
 export class OrdersModule {}
