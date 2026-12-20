@@ -4,6 +4,8 @@ import type { User } from '../api'
 export interface AuthState {
   user: User | null
   loading: boolean
+  /** True after the login expired, until the next login. The login page explains it. */
+  sessionExpired: boolean
   login: (login: string, password: string) => Promise<User>
   register: (input: { name: string; email: string; password: string }) => Promise<User>
   logout: () => void

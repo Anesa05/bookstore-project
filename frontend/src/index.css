@@ -390,3 +390,4 @@ a.kpi-link:hover { box-shadow: 0 6px 16px #00000014; }
 .top-books .rank { font-weight: 700; color: var(--muted); text-align: center; }
 .progress-card summary { cursor: pointer; }
 @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.notice { background: #fff8e1; border: 1px solid #f0d58c; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 0; font-size: 0.9rem; }

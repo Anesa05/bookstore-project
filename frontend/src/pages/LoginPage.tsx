@@ -10,7 +10,7 @@ function safeNext(next: string | null): string | null {
 
 /** One login page for everyone: admins go to the admin panel, customers back to the shop. */
 export function LoginPage() {
-  const { user, login } = useAuth()
+  const { user, login, sessionExpired } = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const next = safeNext(params.get('next'))
@@ -42,6 +42,11 @@ export function LoginPage() {
     <div className="auth-page">
       <form className="card login" onSubmit={onSubmit}>
         <h1>Log in</h1>
+        {sessionExpired && !error && (
+          <p className="notice" role="status">
+            Your session has ended. Please log in again.
+          </p>
+        )}
         <label>
           Email or username
           <input value={login_} onChange={(e) => setLogin(e.target.value)} autoComplete="username" autoFocus required />

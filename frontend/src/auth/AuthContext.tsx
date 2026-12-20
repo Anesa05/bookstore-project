@@ -1,11 +1,22 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { api, tokenStore, type User } from '../api'
+import { api, SESSION_EXPIRED_EVENT, tokenStore, type User } from '../api'
 import { AuthContext } from './useAuth'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   // Only loading if a token is saved and we still need to check it
   const [loading, setLoading] = useState(() => !!tokenStore.get())
+  const [sessionExpired, setSessionExpired] = useState(false)
+
+  // Any request that finds the login expired clears the user here
+  useEffect(() => {
+    const onExpired = () => {
+      setUser(null)
+      setSessionExpired(true)
+    }
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
+  }, [])
 
   // On page load, if a token is saved, ask the backend who we are
   useEffect(() => {
@@ -23,6 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
     tokenStore.set(res.accessToken)
     setUser(res.user)
+    setSessionExpired(false)
     return res.user
   }, [])
 
@@ -41,5 +53,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }, [])
 
-  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, loading, sessionExpired, login, register, logout }}>{children}</AuthContext.Provider>
 }

@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { NotFoundPage } from './NotFoundPage'
 import { AuthProvider } from './auth/AuthContext'
 import { RequireAdmin } from './auth/RequireAdmin'
 import { AdminLayout } from './pages/AdminLayout'
@@ -38,6 +39,7 @@ export default function App() {
             <Route path="checkout" element={<CheckoutPage />} />
             <Route path="orders" element={<MyOrdersPage />} />
             <Route path="orders/:id" element={<OrderPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route
             path="/admin"
@@ -58,8 +60,8 @@ export default function App() {
             <Route path="orders" element={<AdminOrdersPage />} />
             <Route path="orders/:id" element={<AdminOrderPage />} />
             <Route path="sales/new" element={<NewSalePage />} />
+            <Route path="*" element={<NotFoundPage admin />} />
           </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
       </CartProvider>

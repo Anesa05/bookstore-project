@@ -170,19 +170,38 @@ export class ApiError extends Error {
 }
 
 /** Small fetch wrapper: adds the JWT and turns error responses into ApiError. */
+/** Fired when a logged-in request gets 401 (the login expired). AuthProvider listens. */
+export const SESSION_EXPIRED_EVENT = 'bookstore:session-expired'
+
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = tokenStore.get()
-  const res = await fetch(`/api${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...init.headers,
-    },
-  })
+  let res: Response
+  try {
+    res = await fetch(`/api${path}`, {
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...init.headers,
+      },
+    })
+  } catch {
+    // fetch only throws when there is no answer at all (offline, server down)
+    throw new ApiError(0, "Can't reach the server. Check your connection and try again.")
+  }
   if (!res.ok) {
+    // Our token was refused: it expired or was revoked. Log out everywhere.
+    if (res.status === 401 && token && path !== '/auth/login') {
+      tokenStore.clear()
+      window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
+      throw new ApiError(401, 'Your session has ended. Please log in again.')
+    }
     const body = await res.json().catch(() => ({}))
-    const msg = Array.isArray(body.message) ? body.message.join(', ') : body.message
+    const msg = Array.isArray(body.message) ? body.message.join('. ') : body.message
+    if (res.status >= 500) {
+      // Never show server internals; the details are in the server log
+      throw new ApiError(res.status, 'Something went wrong on our side. Please try again in a moment.')
+    }
     throw new ApiError(res.status, msg ?? res.statusText)
   }
   // 204 No Content (e.g. after a DELETE) has no body to parse
