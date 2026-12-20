@@ -2,11 +2,12 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import { RequireAdmin } from './auth/RequireAdmin'
 import { AdminLayout } from './pages/AdminLayout'
+import { AdminOrderPage } from './pages/AdminOrderPage'
+import { AdminOrdersPage } from './pages/AdminOrdersPage'
 import { AuthorsPage } from './pages/AuthorsPage'
 import { BookFormPage } from './pages/BookFormPage'
 import { BookStockPage } from './pages/BookStockPage'
 import { BooksPage } from './pages/BooksPage'
-import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { GenresPage } from './pages/GenresPage'
 import { LoginPage } from './pages/LoginPage'
@@ -53,7 +54,8 @@ export default function App() {
             <Route path="books/:id/stock" element={<BookStockPage />} />
             <Route path="authors" element={<AuthorsPage />} />
             <Route path="genres" element={<GenresPage />} />
-            <Route path="orders" element={<ComingSoonPage title="Orders" />} />
+            <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="orders/:id" element={<AdminOrderPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

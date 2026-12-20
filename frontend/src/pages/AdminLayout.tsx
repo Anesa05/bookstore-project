@@ -6,7 +6,7 @@ const links = [
   { to: '/admin/books', label: 'Books' },
   { to: '/admin/authors', label: 'Authors' },
   { to: '/admin/genres', label: 'Genres' },
-  { to: '/admin/orders', label: 'Orders', soon: true },
+  { to: '/admin/orders', label: 'Orders' },
   { to: '/admin/users', label: 'Users' },
 ]
 
@@ -23,7 +23,6 @@ export function AdminLayout() {
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end}>
               {l.label}
-              {l.soon && <span className="pill">soon</span>}
             </NavLink>
           ))}
         </nav>

@@ -118,6 +118,10 @@ export interface Order {
   paymentLast4: string | null
   createdAt: string
   items: OrderItem[]
+  /** Admin views only */
+  customer?: { id: number; name: string; email: string } | null
+  /** Admin views only: where the order can go next */
+  nextStatuses?: OrderStatus[]
 }
 
 export const statusLabel: Record<OrderStatus, string> = {

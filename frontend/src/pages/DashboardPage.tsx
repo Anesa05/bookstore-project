@@ -10,8 +10,11 @@ const progress = [
   { done: true, text: 'Admin: authors and genres pages' },
   { done: true, text: 'Admin: books pages' },
   { done: true, text: 'Admin: stock page and low-stock alerts' },
-  { done: false, text: 'Cart and checkout' },
-  { done: false, text: 'Orders and reviews' },
+  { done: true, text: 'Shop: catalog, book page and sign-up' },
+  { done: true, text: 'Cart, checkout and demo payment' },
+  { done: true, text: 'Admin: orders and status updates' },
+  { done: false, text: 'Walk-in sales in the shop' },
+  { done: false, text: 'Reviews and the sales dashboard' },
 ]
 
 export function DashboardPage() {
