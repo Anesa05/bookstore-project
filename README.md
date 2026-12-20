@@ -70,6 +70,10 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 | POST   | `/api/admin/books/:id/stock` | Admin | Log a stock change `{ change, reason, note }` (reason `DELIVERY`, `CORRECTION` or `RETURN`). Stock never goes below 0 (409) |
 | GET    | `/api/admin/books/:id/stock-movements` | Admin | A book's stock history: change, stock after, reason, note, who and when |
 | GET    | `/api/admin/books/low-stock` | Admin | Books below their low-stock level |
+| GET    | `/api/cart` | Logged in | My cart: `{ items, count, subtotal }` |
+| POST   | `/api/cart` | Logged in | `{ bookId, quantity? }` add a book (merges with the same book; never more than the stock: 409) |
+| PATCH  | `/api/cart/:itemId` | Logged in | `{ quantity }` change a quantity |
+| DELETE | `/api/cart/:itemId` | Logged in | Remove an item |
 
 ## Database migrations
 

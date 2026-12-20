@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module.js';
 import { AuthorsModule } from './authors/authors.module.js';
 import { BooksModule } from './books/books.module.js';
+import { CartModule } from './cart/cart.module.js';
 import { databaseOptions } from './database/database-options.js';
 import { GenresModule } from './genres/genres.module.js';
 import { StockModule } from './stock/stock.module.js';
@@ -27,6 +28,7 @@ import { UsersModule } from './users/users.module.js';
     GenresModule,
     BooksModule,
     StockModule,
+    CartModule,
   ],
 })
 export class AppModule {}
