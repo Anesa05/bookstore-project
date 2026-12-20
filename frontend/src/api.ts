@@ -78,6 +78,61 @@ export interface Cart {
   subtotal: number
 }
 
+export type Fulfillment = 'DELIVERY' | 'PICKUP'
+export type OrderStatus =
+  | 'PENDING'
+  | 'SHIPPED'
+  | 'DELIVERED'
+  | 'READY_FOR_PICKUP'
+  | 'PICKED_UP'
+  | 'COMPLETED'
+  | 'CANCELLED'
+
+export interface ShippingAddress {
+  fullName: string
+  street: string
+  city: string
+  postalCode: string
+  country: string
+  phone?: string
+}
+
+export interface OrderItem {
+  id: number
+  bookId: number
+  title: string
+  quantity: number
+  unitPrice: number
+  lineTotal: number
+  coverUrl: string | null
+}
+
+export interface Order {
+  id: number
+  channel: 'ONLINE' | 'IN_STORE'
+  fulfillment: Fulfillment
+  status: OrderStatus
+  total: number
+  shippingAddress: ShippingAddress | null
+  paymentBrand: string | null
+  paymentLast4: string | null
+  createdAt: string
+  items: OrderItem[]
+}
+
+export const statusLabel: Record<OrderStatus, string> = {
+  PENDING: 'Pending',
+  SHIPPED: 'Shipped',
+  DELIVERED: 'Delivered',
+  READY_FOR_PICKUP: 'Ready for pickup',
+  PICKED_UP: 'Picked up',
+  COMPLETED: 'Completed',
+  CANCELLED: 'Cancelled',
+}
+
+export const formatDate = (iso: string) =>
+  new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+
 const TOKEN_KEY = 'bookstore.token'
 
 export const tokenStore = {

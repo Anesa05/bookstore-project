@@ -14,6 +14,9 @@ import { RegisterPage } from './pages/RegisterPage'
 import { UsersPage } from './pages/UsersPage'
 import { BookPage } from './store/BookPage'
 import { CartPage } from './store/CartPage'
+import { CheckoutPage } from './store/CheckoutPage'
+import { MyOrdersPage } from './store/MyOrdersPage'
+import { OrderPage } from './store/OrderPage'
 import { CartProvider } from './store/CartProvider'
 import { CatalogPage } from './store/CatalogPage'
 import { StoreLayout } from './store/StoreLayout'
@@ -30,7 +33,9 @@ export default function App() {
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
             <Route path="cart" element={<CartPage />} />
-            <Route path="checkout" element={<ComingSoonPage title="Checkout" />} />
+            <Route path="checkout" element={<CheckoutPage />} />
+            <Route path="orders" element={<MyOrdersPage />} />
+            <Route path="orders/:id" element={<OrderPage />} />
           </Route>
           <Route
             path="/admin"
