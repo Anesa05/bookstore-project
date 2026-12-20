@@ -6,7 +6,17 @@ import { emptyCard, validateCard, type CardValues } from './card'
 import { CardForm } from './CardForm'
 import { useCart } from './cartContext'
 
-const emptyAddress: ShippingAddress = { fullName: '', street: '', city: '', postalCode: '', country: '', phone: '' }
+/** A short pause, so paying feels like talking to a bank. */
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+const emptyAddress: ShippingAddress = {
+  fullName: '',
+  street: '',
+  city: '',
+  postalCode: '',
+  country: '',
+  phone: '',
+}
 
 function validateAddress(a: ShippingAddress): Partial<Record<keyof ShippingAddress, string>> {
   const errors: Partial<Record<keyof ShippingAddress, string>> = {}
@@ -46,15 +56,18 @@ export function CheckoutPage() {
     setSubmitting(true)
     try {
       const { phone, ...rest } = address
-      const order = await api<Order>('/orders', {
-        method: 'POST',
-        body: JSON.stringify({
-          fulfillment,
-          shippingAddress: fulfillment === 'DELIVERY' ? { ...rest, ...(phone?.trim() ? { phone } : {}) } : undefined,
-          // Sent once to the server, never saved in the browser
-          payment: card,
+      const [order] = await Promise.all([
+        api<Order>('/orders', {
+          method: 'POST',
+          body: JSON.stringify({
+            fulfillment,
+            shippingAddress: fulfillment === 'DELIVERY' ? { ...rest, ...(phone?.trim() ? { phone } : {}) } : undefined,
+            // Sent once to the server, never saved in the browser
+            payment: card,
+          }),
         }),
-      })
+        pause(900),
+      ])
       await refresh() // the cart is empty now
       navigate(`/orders/${order.id}?placed=1`, { replace: true })
     } catch (err) {
@@ -64,7 +77,11 @@ export function CheckoutPage() {
     }
   }
 
-  const field = (key: keyof ShippingAddress, label: string, extra: { className?: string; autoComplete?: string } = {}) => (
+  const field = (
+    key: keyof ShippingAddress,
+    label: string,
+    extra: { className?: string; autoComplete?: string } = {},
+  ) => (
     <label className={extra.className}>
       {label}
       <input
@@ -116,10 +133,18 @@ export function CheckoutPage() {
             </div>
             {fulfillment === 'DELIVERY' ? (
               <div className="form grid-2 address">
-                {field('fullName', 'Full name', { className: 'span-2', autoComplete: 'name' })}
-                {field('street', 'Street and number', { className: 'span-2', autoComplete: 'street-address' })}
+                {field('fullName', 'Full name', {
+                  className: 'span-2',
+                  autoComplete: 'name',
+                })}
+                {field('street', 'Street and number', {
+                  className: 'span-2',
+                  autoComplete: 'street-address',
+                })}
                 {field('city', 'City', { autoComplete: 'address-level2' })}
-                {field('postalCode', 'Postal code', { autoComplete: 'postal-code' })}
+                {field('postalCode', 'Postal code', {
+                  autoComplete: 'postal-code',
+                })}
                 {field('country', 'Country', { autoComplete: 'country-name' })}
                 <label>
                   <span>
@@ -140,6 +165,25 @@ export function CheckoutPage() {
           <section className="card">
             <h2>2. Payment</h2>
             <CardForm value={card} onChange={setCard} errors={cardErrors} showErrors={showErrors} />
+            <div className="test-cards">
+              <strong>Test cards</strong>
+              <button
+                type="button"
+                className="link-btn"
+                onClick={() => setCard({ ...card, cardNumber: '4242 4242 4242 4242' })}
+              >
+                4242 4242 4242 4242
+              </button>{' '}
+              is accepted ·{' '}
+              <button
+                type="button"
+                className="link-btn"
+                onClick={() => setCard({ ...card, cardNumber: '4000 0000 0000 0002' })}
+              >
+                4000 0000 0000 0002
+              </button>{' '}
+              is declined. Any future date, any CVC.
+            </div>
           </section>
         </div>
 
