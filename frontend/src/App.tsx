@@ -12,7 +12,8 @@ import { GenresPage } from './pages/GenresPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { UsersPage } from './pages/UsersPage'
-import { HomePage } from './store/HomePage'
+import { BookPage } from './store/BookPage'
+import { CatalogPage } from './store/CatalogPage'
 import { StoreLayout } from './store/StoreLayout'
 
 export default function App() {
@@ -21,7 +22,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<StoreLayout />}>
-            <Route index element={<HomePage />} />
+            <Route index element={<CatalogPage />} />
+            <Route path="books/:id" element={<BookPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
             <Route path="cart" element={<ComingSoonPage title="Your cart" />} />

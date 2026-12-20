@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import type { FormEvent } from 'react'
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 
@@ -7,11 +7,11 @@ export function StoreLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const [search, setSearch] = useState(params.get('search') ?? '')
+  const urlSearch = params.get('search') ?? ''
 
   function onSearch(e: FormEvent) {
     e.preventDefault()
-    const q = search.trim()
+    const q = String(new FormData(e.currentTarget as HTMLFormElement).get('q') ?? '').trim()
     navigate(q ? `/?search=${encodeURIComponent(q)}` : '/')
   }
 
@@ -26,8 +26,10 @@ export function StoreLayout() {
             <input
               type="search"
               placeholder="Search books or authors…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              name="q"
+              // key resets the box when the URL search changes (e.g. back button)
+              key={urlSearch}
+              defaultValue={urlSearch}
               aria-label="Search books"
             />
           </form>
