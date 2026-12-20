@@ -8,6 +8,7 @@ import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Not, Repository } from 'typeorm';
 import { Author } from '../authors/author.entity.js';
 import { Genre } from '../genres/genre.entity.js';
+import { OrderItem } from '../orders/order-item.entity.js';
 import { StockReason } from '../stock/stock-movement.entity.js';
 import { StockService } from '../stock/stock.service.js';
 import { BookQueryDto, Page } from './book-query.dto.js';
@@ -25,6 +26,8 @@ export class BooksService {
     @InjectRepository(Book) private readonly books: Repository<Book>,
     @InjectRepository(Author) private readonly authors: Repository<Author>,
     @InjectRepository(Genre) private readonly genres: Repository<Genre>,
+    @InjectRepository(OrderItem)
+    private readonly orderItems: Repository<OrderItem>,
   ) {}
 
   async findAll(query: BookQueryDto): Promise<Page<Book>> {
@@ -121,6 +124,12 @@ export class BooksService {
 
   async remove(id: number): Promise<void> {
     const book = await this.findOne(id);
+    // Sold books stay, so order history is never broken
+    if (await this.orderItems.existsBy({ bookId: id })) {
+      throw new ConflictException(
+        'Cannot delete: this book is in orders. Set its stock to 0 instead.',
+      );
+    }
     await this.books.remove(book);
   }
 
