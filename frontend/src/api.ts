@@ -64,6 +64,20 @@ export interface StockMovement {
   user: { id: number; name: string } | null
 }
 
+export interface CartLine {
+  id: number
+  quantity: number
+  lineTotal: number
+  notEnoughStock: boolean
+  book: Pick<Book, 'id' | 'title' | 'price' | 'stock' | 'coverUrl'> & { author: Pick<Author, 'id' | 'name'> }
+}
+
+export interface Cart {
+  items: CartLine[]
+  count: number
+  subtotal: number
+}
+
 const TOKEN_KEY = 'bookstore.token'
 
 export const tokenStore = {

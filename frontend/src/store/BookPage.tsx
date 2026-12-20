@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, ApiError, formatPrice, type Book } from '../api'
+import { AddToCartButton } from './AddToCartButton'
 import { BookCover } from './BookCard'
 import { StockLabel } from './StockLabel'
 
@@ -54,7 +55,7 @@ export function BookPage() {
                 📍 In our shop: shelf <strong>{book.shelfLocation}</strong> (for in-store pickup)
               </p>
             )}
-            <p className="small muted">Add to cart is coming in the next step.</p>
+            <AddToCartButton book={book} big />
           </div>
           {book.description && <p className="description">{book.description}</p>}
           <dl className="details">

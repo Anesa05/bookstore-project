@@ -13,12 +13,15 @@ import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { UsersPage } from './pages/UsersPage'
 import { BookPage } from './store/BookPage'
+import { CartPage } from './store/CartPage'
+import { CartProvider } from './store/CartProvider'
 import { CatalogPage } from './store/CatalogPage'
 import { StoreLayout } from './store/StoreLayout'
 
 export default function App() {
   return (
     <AuthProvider>
+      <CartProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<StoreLayout />}>
@@ -26,7 +29,8 @@ export default function App() {
             <Route path="books/:id" element={<BookPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
-            <Route path="cart" element={<ComingSoonPage title="Your cart" />} />
+            <Route path="cart" element={<CartPage />} />
+            <Route path="checkout" element={<ComingSoonPage title="Checkout" />} />
           </Route>
           <Route
             path="/admin"
@@ -49,6 +53,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
+      </CartProvider>
     </AuthProvider>
   )
 }

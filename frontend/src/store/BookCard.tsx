@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { formatPrice, type Book } from '../api'
+import { AddToCartButton } from './AddToCartButton'
 import { StockLabel } from './StockLabel'
 
 export function BookCover({ book, className = '' }: { book: Pick<Book, 'coverUrl' | 'title'>; className?: string }) {
@@ -12,16 +13,21 @@ export function BookCover({ book, className = '' }: { book: Pick<Book, 'coverUrl
 
 export function BookCard({ book }: { book: Book }) {
   return (
-    <Link to={`/books/${book.id}`} className="book-card">
-      <BookCover book={book} />
-      <div className="book-card-body">
-        <div className="book-card-title">{book.title}</div>
-        <div className="muted small">{book.author.name}</div>
-        <div className="book-card-foot">
-          <strong>{formatPrice(book.price)}</strong>
-          <StockLabel book={book} />
+    <div className="book-card">
+      <Link to={`/books/${book.id}`} className="book-card-link">
+        <BookCover book={book} />
+        <div className="book-card-body">
+          <div className="book-card-title">{book.title}</div>
+          <div className="muted small">{book.author.name}</div>
+          <div className="book-card-foot">
+            <strong>{formatPrice(book.price)}</strong>
+            <StockLabel book={book} />
+          </div>
         </div>
+      </Link>
+      <div className="book-card-action">
+        <AddToCartButton book={book} />
       </div>
-    </Link>
+    </div>
   )
 }

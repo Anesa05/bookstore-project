@@ -1,10 +1,12 @@
 import type { FormEvent } from 'react'
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { useCart } from './cartContext'
 
 /** The public shop: header with search, cart and account; the page below. */
 export function StoreLayout() {
   const { user, logout } = useAuth()
+  const { cart } = useCart()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const urlSearch = params.get('search') ?? ''
@@ -34,7 +36,10 @@ export function StoreLayout() {
             />
           </form>
           <nav className="store-nav">
-            <NavLink to="/cart">🛒 Cart</NavLink>
+            <NavLink to="/cart" className="cart-link">
+              🛒 Cart
+              {!!cart?.count && <span className="cart-count">{cart.count}</span>}
+            </NavLink>
             {user ? (
               <>
                 {user.role === 'ADMIN' && <NavLink to="/admin">Admin panel</NavLink>}
