@@ -3,6 +3,7 @@ import { useAuth } from '../auth/useAuth'
 
 const links = [
   { to: '/admin', label: 'Dashboard', end: true },
+  { to: '/admin/sales/new', label: '🧾 New sale' },
   { to: '/admin/books', label: 'Books' },
   { to: '/admin/authors', label: 'Authors' },
   { to: '/admin/genres', label: 'Genres' },

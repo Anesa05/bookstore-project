@@ -13,7 +13,7 @@ const progress = [
   { done: true, text: 'Shop: catalog, book page and sign-up' },
   { done: true, text: 'Cart, checkout and demo payment' },
   { done: true, text: 'Admin: orders and status updates' },
-  { done: false, text: 'Walk-in sales in the shop' },
+  { done: true, text: 'Walk-in sales in the shop' },
   { done: false, text: 'Reviews and the sales dashboard' },
 ]
 

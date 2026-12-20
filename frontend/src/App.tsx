@@ -10,6 +10,7 @@ import { BookStockPage } from './pages/BookStockPage'
 import { BooksPage } from './pages/BooksPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { GenresPage } from './pages/GenresPage'
+import { NewSalePage } from './pages/NewSalePage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { UsersPage } from './pages/UsersPage'
@@ -56,6 +57,7 @@ export default function App() {
             <Route path="genres" element={<GenresPage />} />
             <Route path="orders" element={<AdminOrdersPage />} />
             <Route path="orders/:id" element={<AdminOrderPage />} />
+            <Route path="sales/new" element={<NewSalePage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

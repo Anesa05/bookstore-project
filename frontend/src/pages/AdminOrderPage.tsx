@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api, formatDate, formatPrice, type Order, type OrderStatus } from '../api'
 import { OrderStatusPill } from '../store/OrderStatusPill'
 
@@ -13,6 +13,8 @@ const actionLabel: Partial<Record<OrderStatus, string>> = {
 
 export function AdminOrderPage() {
   const { id } = useParams()
+  const [params] = useSearchParams()
+  const justSold = params.get('sold') === '1'
   const [order, setOrder] = useState<Order | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -89,6 +91,11 @@ export function AdminOrderPage() {
           {next.length === 0 && <span className="muted small">No further steps.</span>}
         </div>
       </div>
+      {justSold && (
+        <p className="success" role="status">
+          Sale complete. Stock is updated. <Link to="/admin/sales/new">Start a new sale →</Link>
+        </p>
+      )}
       {message && <p className="success">{message}</p>}
       {error && <p className="error">{error}</p>}
 
@@ -129,9 +136,11 @@ export function AdminOrderPage() {
               </tr>
             </tfoot>
           </table>
-          {order.paymentLast4 && (
+          {order.paymentBrand && (
             <p className="muted small">
-              Paid with {order.paymentBrand} •••• {order.paymentLast4}
+              {order.paymentLast4
+                ? `Paid online with ${order.paymentBrand} •••• ${order.paymentLast4}`
+                : `Paid in the shop by ${order.paymentBrand === 'CASH' ? 'cash' : 'card'}`}
             </p>
           )}
         </div>
