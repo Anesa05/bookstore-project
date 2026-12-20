@@ -361,3 +361,32 @@ tfoot td { border-top: 2px solid var(--border); }
 .star-input .muted { margin-left: 0.5rem; }
 @media (max-width: 700px) { .reviews-layout { grid-template-columns: 1fr; } }
 .review-head .pill { background: #eef0f3; color: #374151; }
+
+/* Dashboard */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.kpi { margin-top: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.kpi strong { font-size: 1.6rem; line-height: 1.2; }
+a.kpi-link { text-decoration: none; color: inherit; transition: box-shadow 0.15s; }
+a.kpi-link:hover { box-shadow: 0 6px 16px #00000014; }
+.chart-sub { margin-top: -0.5rem; }
+.chart-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; height: 200px; }
+.chart-axis { display: flex; flex-direction: column; justify-content: space-between; font-size: 0.7rem; color: var(--muted); text-align: right; transform: translateY(-0.4em); padding-bottom: 0; }
+.chart-axis span:last-child { transform: translateY(0.8em); }
+.chart-bars { position: relative; display: flex; align-items: flex-end; border-bottom: 1px solid #c9c2b8; }
+.chart-grid { position: absolute; inset: 0; background: linear-gradient(#ece7e0, #ece7e0) 0 0 / 100% 1px no-repeat, linear-gradient(#ece7e0, #ece7e0) 0 50% / 100% 1px no-repeat; pointer-events: none; }
+.chart-col { flex: 1; height: 100%; display: flex; align-items: flex-end; padding: 0 1px; outline: none; cursor: default; position: relative; }
+.chart-col.active { background: #8b5e3414; }
+.chart-col:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.chart-bar { width: 100%; max-width: 18px; margin: 0 auto; min-height: 2px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.chart-tip { position: absolute; top: 0; transform: translateX(-50%); background: #fff; border: 1px solid var(--border); box-shadow: 0 6px 16px #0000001f; border-radius: 8px; padding: 0.4rem 0.6rem; font-size: 0.8rem; display: flex; flex-direction: column; white-space: nowrap; pointer-events: none; z-index: 2; }
+.chart-x { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin: 0.3rem 0 0 3.2rem; }
+.chart-table { margin-top: 0.75rem; }
+.chart-table summary { cursor: pointer; color: var(--accent); }
+.dash-row { align-items: start; gap: 1rem; }
+.dash-row .card { margin-top: 1.5rem; }
+.top-books { list-style: none; padding: 0; margin: 0; }
+.top-books li { display: grid; grid-template-columns: 1.5rem 36px 1fr auto; gap: 0.75rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.top-books li:last-child { border-bottom: 0; }
+.top-books .rank { font-weight: 700; color: var(--muted); text-align: center; }
+.progress-card summary { cursor: pointer; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
