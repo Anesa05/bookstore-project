@@ -79,6 +79,7 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 | GET    | `/api/admin/orders?status=&channel=&search=&page=` | Admin | All orders, newest first. `search` is an order number or a customer name/email. Each order lists its `nextStatuses` |
 | GET    | `/api/admin/orders/:id` | Admin | One order with the customer |
 | PATCH  | `/api/admin/orders/:id` | Admin | `{ status }`. Delivery: pending → shipped → delivered. Pickup: pending → ready for pickup → picked up. Cancel while the books are still in the shop; this puts them back in stock |
+| POST   | `/api/admin/sales` | Admin | A walk-in sale at the shop counter: `{ items: [{ bookId, quantity }], paymentMethod: CASH or CARD }`. Saved as a completed `IN_STORE` order |
 
 ## Demo payment
 
