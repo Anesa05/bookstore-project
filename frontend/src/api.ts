@@ -137,6 +137,22 @@ export const statusLabel: Record<OrderStatus, string> = {
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
+export interface Review {
+  id: number
+  rating: number
+  comment: string | null
+  createdAt: string
+  user: { id: number; name: string }
+  verifiedPurchase: boolean
+}
+
+export interface ReviewSummary {
+  average: number | null
+  count: number
+  breakdown: Record<1 | 2 | 3 | 4 | 5, number>
+  items: Review[]
+}
+
 const TOKEN_KEY = 'bookstore.token'
 
 export const tokenStore = {

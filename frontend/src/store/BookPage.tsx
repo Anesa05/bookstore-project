@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api, ApiError, formatPrice, type Book } from '../api'
 import { AddToCartButton } from './AddToCartButton'
 import { BookCover } from './BookCard'
+import { Reviews } from './Reviews'
 import { StockLabel } from './StockLabel'
 
 export function BookPage() {
@@ -78,10 +79,7 @@ export function BookPage() {
           )}
         </div>
       </article>
-      <section className="card reviews">
-        <h2>Reviews</h2>
-        <p className="muted">Reviews are coming soon.</p>
-      </section>
+      <Reviews bookId={book.id} />
     </>
   )
 }

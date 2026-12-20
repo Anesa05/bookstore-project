@@ -14,7 +14,8 @@ const progress = [
   { done: true, text: 'Cart, checkout and demo payment' },
   { done: true, text: 'Admin: orders and status updates' },
   { done: true, text: 'Walk-in sales in the shop' },
-  { done: false, text: 'Reviews and the sales dashboard' },
+  { done: true, text: 'Reviews and star ratings' },
+  { done: false, text: 'Sales dashboard' },
 ]
 
 export function DashboardPage() {
