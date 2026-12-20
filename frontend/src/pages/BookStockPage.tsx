@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { api, isLowStock, type Book, type StockMovement, type StockReason } from '../api'
+import { api, formatDate, isLowStock, type Book, type StockMovement, type StockReason } from '../api'
 import { usePageTitle } from '../PageTitle'
 
 type ManualReason = Exclude<StockReason, 'SALE'>
@@ -198,7 +198,7 @@ export function BookStockPage() {
             <tbody>
               {history.map((m) => (
                 <tr key={m.id}>
-                  <td className="small nowrap">{new Date(m.createdAt).toLocaleString()}</td>
+                  <td className="small nowrap">{formatDate(m.createdAt)}</td>
                   <td>
                     <span className={`pill reason-${m.reason.toLowerCase()}`}>{reasonLabels[m.reason]}</span>
                   </td>

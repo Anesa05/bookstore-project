@@ -38,7 +38,7 @@ export function UsersPage() {
                   <td>
                     <span className={`pill ${u.role === 'ADMIN' ? 'admin-pill' : ''}`}>{u.role}</span>
                   </td>
-                  <td>{new Date(u.createdAt).toLocaleDateString()}</td>
+                  <td>{new Date(u.createdAt).toLocaleDateString('en-GB', { dateStyle: 'medium' })}</td>
                 </tr>
               ))}
             </tbody>

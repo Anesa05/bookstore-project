@@ -1,14 +1,65 @@
 # Bookstore
 
-A full-stack online bookstore: a NestJS REST API with a MySQL database, and a React frontend.
+A full-stack bookstore that sells **online and in a real shop**: a NestJS REST API with a MySQL database, and a React frontend for customers and for the shop's staff.
 
-> Work in progress. So far: a public shop front with customer sign-up and login; admin login (JWT, bcrypt, role-based access), an admin panel, database migrations, the authors, genres and books API, and stock history with low-stock alerts.
+Customers browse, buy and choose home delivery or in-store pickup. Staff manage the books, ring up walk-in sales at the counter, move orders through their status, and see every copy that came in or went out.
+
+![The shop's catalog](docs/screenshots/shop-catalog.jpg)
+
+## Features
+
+**For customers**
+
+- Sign up and log in (JWT, bcrypt-hashed passwords)
+- Catalog with search by title or author, genre and price filters, sorting and pages
+- Book page with cover, description, shelf location in the shop, and reviews
+- Cart saved per user, with stock limits
+- Checkout with **home delivery** or **in-store pickup**, and a demo card payment (no real provider; see [Demo payment](#demo-payment))
+- Order history with a progress bar for each order
+- Star ratings and reviews, one per customer per book, with a "Bought here" badge for real buyers
+
+**For staff (admin panel)**
+
+- Dashboard: sales for the last 30 days, the online/shop split, a sales-per-day chart, top books, orders waiting and low-stock books
+- Books, authors and genres: create, edit, delete
+- **Stock history** for every book: deliveries, sales, corrections and returns, with who logged it, why, and the running total
+- **Low-stock alerts** on the dashboard and the books list
+- Orders: filter, search, and move along the flow (delivery: pending → shipped → delivered; pickup: pending → ready for pickup → picked up). Cancelling puts the books back in stock
+- **Walk-in sales** at the shop counter (cash or card), saved as orders
+- Users list
+
+| | |
+| --- | --- |
+| ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) | ![Orders list](docs/screenshots/admin-orders.jpg) |
+| Dashboard | Orders, online and in the shop |
+| ![New sale at the counter](docs/screenshots/admin-new-sale.jpg) | ![Stock history of a book](docs/screenshots/admin-stock-history.jpg) |
+| Walk-in sale at the counter | Stock history of a book |
+| ![Book page](docs/screenshots/shop-book.jpg) | ![Checkout](docs/screenshots/shop-checkout.jpg) |
+| Book page with reviews | Checkout with the demo card |
+
+## Design choices worth knowing
+
+- **One place changes stock.** Every change (sale, delivery, cancel, correction) goes through `StockService.adjust()`: a conditional `UPDATE ... WHERE stock + change >= 0` plus a history row, in one transaction. Two buyers can't both get the last copy, and the history always adds up to the stock.
+- **Status flows are a table**, not scattered `if`s (`orders/order-status.ts`). The API tells the admin screen which next steps are allowed, so the buttons and the rules never disagree.
+- **Orders keep a copy** of each book's title and price, so old orders don't change when a book is edited.
+- **Money is added up in cents**, never with floating-point euros.
+- **Migrations, not `synchronize`**: the schema changes only through reviewed TypeORM migrations.
+- **One error format**: every validation error is one clear message per field, and database errors (duplicates, books still in orders) become 409/400 instead of 500.
+
+## How it was built with AI
+
+The project was built with an AI coding assistant (Claude Code), with me in charge of the decisions. The way of working:
+
+1. **Decide first, then build.** We wrote the features, data model and API down before coding, and kept a step-by-step plan. Each decision (MySQL instead of PostgreSQL, euro prices, how cancels and walk-in sales work) was recorded so it never had to be repeated.
+2. **One small step at a time.** Each step was built, tested, checked in the browser, and committed on its own, with a clear message.
+3. **Tests as the safety net.** The AI wrote end-to-end tests against the real database for each feature, including race tests (two buyers for the last copy). They found real bugs, such as a database deadlock in checkout, which we then fixed.
+4. **Review, don't just accept.** I read the code, asked why each choice was made, and kept a study guide so I can explain every part.
 
 ## Tech stack
 
-- **Backend:** NestJS 12 (TypeScript), TypeORM, MySQL/MariaDB, JWT with Passport, bcrypt
+- **Backend:** NestJS 12 (TypeScript), TypeORM, MySQL/MariaDB, JWT with Passport, bcrypt, class-validator
 - **Frontend:** React 19, Vite, React Router
-- **Tests:** Vitest + Supertest (end-to-end API tests)
+- **Tests:** Vitest + Supertest (end-to-end API tests against a real database), Vitest unit tests
 
 ## Project layout
 
@@ -55,7 +106,7 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 
 `npm run seed:orders` adds a month of sample sales (online delivery, pickup and walk-in), in realistic statuses, from 4 sample readers (`lena@bookstore.local` and others, password `reader123`), plus some reviews. Every sale goes through the stock service, so the stock history stays correct. It runs only once.
 
-## API so far
+## API
 
 | Method | Path               | Access | Description                        |
 | ------ | ------------------ | ------ | ---------------------------------- |
