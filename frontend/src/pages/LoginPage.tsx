@@ -1,16 +1,28 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import type { User } from '../api'
 import { useAuth } from '../auth/useAuth'
 
+/** Only follow "next" links inside this site, never to another website. */
+function safeNext(next: string | null): string | null {
+  return next && next.startsWith('/') && !next.startsWith('//') ? next : null
+}
+
+/** One login page for everyone: admins go to the admin panel, customers back to the shop. */
 export function LoginPage() {
   const { user, login } = useAuth()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const next = safeNext(params.get('next'))
   const [login_, setLogin] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  if (user?.role === 'ADMIN') return <Navigate to="/admin" replace />
+  const destination = (u: User) =>
+    u.role === 'ADMIN' ? (next?.startsWith('/admin') ? next : '/admin') : next && !next.startsWith('/admin') ? next : '/'
+
+  if (user) return <Navigate to={destination(user)} replace />
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -18,11 +30,7 @@ export function LoginPage() {
     setBusy(true)
     try {
       const u = await login(login_, password)
-      if (u.role !== 'ADMIN') {
-        setError('This account is not an admin.')
-        return
-      }
-      navigate('/admin')
+      navigate(destination(u), { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed')
     } finally {
@@ -31,22 +39,30 @@ export function LoginPage() {
   }
 
   return (
-    <div className="center">
+    <div className="auth-page">
       <form className="card login" onSubmit={onSubmit}>
-        <div className="brand">📚 Bookstore</div>
-        <h1>Admin sign in</h1>
+        <h1>Log in</h1>
         <label>
-          Username or email
+          Email or username
           <input value={login_} onChange={(e) => setLogin(e.target.value)} autoComplete="username" autoFocus required />
         </label>
         <label>
           Password
-          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
         </label>
         {error && <p className="error">{error}</p>}
         <button type="submit" disabled={busy}>
-          {busy ? 'Signing in…' : 'Sign in'}
+          {busy ? 'Logging in…' : 'Log in'}
         </button>
+        <p className="muted small center-text">
+          New here? <Link to={next ? `/register?next=${encodeURIComponent(next)}` : '/register'}>Create an account</Link>
+        </p>
       </form>
     </div>
   )

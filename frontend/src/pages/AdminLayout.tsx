@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 
 const links = [
@@ -16,6 +16,9 @@ export function AdminLayout() {
     <div className="admin">
       <aside className="sidebar">
         <div className="brand">📚 Bookstore</div>
+        <Link to="/" className="view-shop">
+          ← View the shop
+        </Link>
         <nav>
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end}>

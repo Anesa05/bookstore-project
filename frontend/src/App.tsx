@@ -10,14 +10,22 @@ import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { GenresPage } from './pages/GenresPage'
 import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
 import { UsersPage } from './pages/UsersPage'
+import { HomePage } from './store/HomePage'
+import { StoreLayout } from './store/StoreLayout'
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
+          <Route element={<StoreLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+            <Route path="cart" element={<ComingSoonPage title="Your cart" />} />
+          </Route>
           <Route
             path="/admin"
             element={
@@ -36,7 +44,7 @@ export default function App() {
             <Route path="genres" element={<GenresPage />} />
             <Route path="orders" element={<ComingSoonPage title="Orders" />} />
           </Route>
-          <Route path="*" element={<Navigate to="/admin" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

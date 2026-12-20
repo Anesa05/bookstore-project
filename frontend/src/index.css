@@ -41,6 +41,8 @@ button.ghost { background: transparent; border: 1px solid #ffffff40; color: inhe
 .sidebar a { color: #d9cfc4; text-decoration: none; padding: 0.55rem 0.75rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
 .sidebar a:hover { background: #ffffff12; }
 .sidebar a.active { background: var(--accent); color: #fff; }
+.sidebar a.view-shop { color: #b8aa9b; font-size: 0.85rem; padding: 0; margin-top: -1rem; }
+.sidebar a.view-shop:hover { background: none; color: #fff; }
 .sidebar .me .muted { color: #b8aa9b; }
 .content { padding: 2rem; max-width: 1000px; }
 
@@ -123,11 +125,35 @@ td.minus { color: #b42318; }
 .content .pill.reason-correction { background: #fff4d6; color: #8a5a00; }
 .content .pill.reason-return { background: #f1e8fb; color: #6b3fa0; }
 
+/* Public shop */
+.store { min-height: 100vh; display: flex; flex-direction: column; }
+.store-header { background: var(--sidebar); color: #f3ede6; position: sticky; top: 0; z-index: 10; }
+.store-header-inner { max-width: 1150px; margin: 0 auto; padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 1.25rem; }
+.store-logo { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
+.store-search { flex: 1; }
+.store-search input { width: 100%; padding: 0.55rem 0.9rem; border-radius: 999px; border: 0; font: inherit; }
+.store-nav { display: flex; align-items: center; gap: 1rem; white-space: nowrap; }
+.store-nav a { color: #e6dccf; text-decoration: none; }
+.store-nav a:hover, .store-nav a.active { color: #fff; }
+.store-nav a.button { color: #fff; }
+.store-user { color: #b8aa9b; font-size: 0.9rem; }
+button.link-btn { background: none; padding: 0; color: #e6dccf; font-weight: 400; }
+button.link-btn:hover { background: none; color: #fff; }
+.store-main { flex: 1; width: 100%; max-width: 1150px; margin: 0 auto; padding: 2rem 1.25rem; }
+.store-footer { border-top: 1px solid var(--border); padding: 1.25rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; }
+.hero { padding: 2.5rem 0 1rem; }
+.hero h1 { font-size: 2rem; }
+.auth-page { display: grid; place-items: center; padding: 1rem 0 3rem; }
+.center-text { text-align: center; margin: 0; }
+.login label > span { display: block; }
+
 @media (max-width: 700px) {
   .admin { grid-template-columns: 1fr; }
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .sidebar nav { flex-direction: row; flex-wrap: wrap; }
   .grid-2 { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr; }
+  .store-header-inner { flex-wrap: wrap; gap: 0.6rem 1rem; }
+  .store-search { order: 3; flex-basis: 100%; }
   .span-2 { grid-column: auto; }
 }

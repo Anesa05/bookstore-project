@@ -26,10 +26,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return res.user
   }, [])
 
+  const register = useCallback(async (input: { name: string; email: string; password: string }) => {
+    const res = await api<{ accessToken: string; user: User }>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    })
+    tokenStore.set(res.accessToken)
+    setUser(res.user)
+    return res.user
+  }, [])
+
   const logout = useCallback(() => {
     tokenStore.clear()
     setUser(null)
   }, [])
 
-  return <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>
 }

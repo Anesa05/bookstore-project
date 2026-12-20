@@ -2,7 +2,7 @@
 
 A full-stack online bookstore: a NestJS REST API with a MySQL database, and a React frontend.
 
-> Work in progress. So far: admin login (JWT, bcrypt, role-based access), an admin panel, database migrations, the authors, genres and books API, and stock history with low-stock alerts.
+> Work in progress. So far: a public shop front with customer sign-up and login; admin login (JWT, bcrypt, role-based access), an admin panel, database migrations, the authors, genres and books API, and stock history with low-stock alerts.
 
 ## Tech stack
 
@@ -56,6 +56,7 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 
 | Method | Path               | Access | Description                        |
 | ------ | ------------------ | ------ | ---------------------------------- |
+| POST   | `/api/auth/register` | Public | `{ name, email, password }` → creates a customer, returns JWT + user (409 if the email is taken) |
 | POST   | `/api/auth/login`  | Public | `{ login, password }` → JWT + user |
 | GET    | `/api/auth/me`     | Logged in | The current user                |
 | GET    | `/api/admin/users` | Admin  | List all users                     |
