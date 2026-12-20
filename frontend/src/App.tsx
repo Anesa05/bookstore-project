@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { KeyedById } from './KeyedById'
 import { NotFoundPage } from './NotFoundPage'
 import { AuthProvider } from './auth/AuthContext'
 import { RequireAdmin } from './auth/RequireAdmin'
@@ -32,13 +33,13 @@ export default function App() {
         <Routes>
           <Route element={<StoreLayout />}>
             <Route index element={<CatalogPage />} />
-            <Route path="books/:id" element={<BookPage />} />
+            <Route path="books/:id" element={<KeyedById><BookPage /></KeyedById>} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
             <Route path="cart" element={<CartPage />} />
             <Route path="checkout" element={<CheckoutPage />} />
             <Route path="orders" element={<MyOrdersPage />} />
-            <Route path="orders/:id" element={<OrderPage />} />
+            <Route path="orders/:id" element={<KeyedById><OrderPage /></KeyedById>} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route
@@ -53,12 +54,12 @@ export default function App() {
             <Route path="users" element={<UsersPage />} />
             <Route path="books" element={<BooksPage />} />
             <Route path="books/new" element={<BookFormPage />} />
-            <Route path="books/:id/edit" element={<BookFormPage />} />
-            <Route path="books/:id/stock" element={<BookStockPage />} />
+            <Route path="books/:id/edit" element={<KeyedById><BookFormPage /></KeyedById>} />
+            <Route path="books/:id/stock" element={<KeyedById><BookStockPage /></KeyedById>} />
             <Route path="authors" element={<AuthorsPage />} />
             <Route path="genres" element={<GenresPage />} />
             <Route path="orders" element={<AdminOrdersPage />} />
-            <Route path="orders/:id" element={<AdminOrderPage />} />
+            <Route path="orders/:id" element={<KeyedById><AdminOrderPage /></KeyedById>} />
             <Route path="sales/new" element={<NewSalePage />} />
             <Route path="*" element={<NotFoundPage admin />} />
           </Route>

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import type { User } from '../api'
 import { useAuth } from '../auth/useAuth'
+import { usePageTitle } from '../PageTitle'
 
 /** Only follow "next" links inside this site, never to another website. */
 function safeNext(next: string | null): string | null {
@@ -21,6 +22,8 @@ export function LoginPage() {
 
   const destination = (u: User) =>
     u.role === 'ADMIN' ? (next?.startsWith('/admin') ? next : '/admin') : next && !next.startsWith('/admin') ? next : '/'
+
+  usePageTitle('Log in')
 
   if (user) return <Navigate to={destination(user)} replace />
 

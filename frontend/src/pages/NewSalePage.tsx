@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, formatPrice, type Book, type Order, type Page } from '../api'
+import { usePageTitle } from '../PageTitle'
 
 interface BasketLine {
   book: Book
@@ -74,6 +75,8 @@ export function NewSalePage() {
       setBusy(false)
     }
   }
+
+  usePageTitle('New sale · Admin')
 
   return (
     <>

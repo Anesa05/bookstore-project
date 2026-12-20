@@ -4,10 +4,13 @@ import { formatPrice, type CartLine } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { BookCover } from './BookCard'
 import { useCart } from './cartContext'
+import { usePageTitle } from '../PageTitle'
 
 export function CartPage() {
   const { user, loading } = useAuth()
   const { cart } = useCart()
+
+  usePageTitle('Your cart')
 
   if (loading) return <p className="muted">Loading…</p>
   if (!user) {

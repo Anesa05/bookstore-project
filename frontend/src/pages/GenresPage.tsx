@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { api, type Genre } from '../api'
 import { useList } from '../hooks/useList'
+import { usePageTitle } from '../PageTitle'
 
 export function GenresPage() {
   const { items: genres, error, loading, reload } = useList<Genre>('/genres')
@@ -52,6 +53,8 @@ export function GenresPage() {
       setDeleteError(err instanceof Error ? err.message : 'Could not delete')
     }
   }
+
+  usePageTitle('Genres · Admin')
 
   return (
     <>

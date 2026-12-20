@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, type User } from '../api'
+import { usePageTitle } from '../PageTitle'
 
 export function UsersPage() {
   const [users, setUsers] = useState<User[] | null>(null)
@@ -8,6 +9,8 @@ export function UsersPage() {
   useEffect(() => {
     api<User[]>('/admin/users').then(setUsers).catch((e: Error) => setError(e.message))
   }, [])
+
+  usePageTitle('Users · Admin')
 
   return (
     <>

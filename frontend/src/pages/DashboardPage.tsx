@@ -4,6 +4,7 @@ import { api, formatPrice } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { LowStockCard } from '../components/LowStockCard'
 import { SalesChart, type DayTotal } from '../components/SalesChart'
+import { usePageTitle } from '../PageTitle'
 
 interface SalesTotal {
   total: number
@@ -49,6 +50,8 @@ export function DashboardPage() {
   const online = stats?.byChannel.ONLINE
   const inStore = stats?.byChannel.IN_STORE
   const channelTotal = (online?.total ?? 0) + (inStore?.total ?? 0)
+
+  usePageTitle('Dashboard · Admin')
 
   return (
     <>

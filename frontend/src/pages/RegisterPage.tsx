@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { usePageTitle } from '../PageTitle'
 
 export function RegisterPage() {
   const { user, register } = useAuth()
@@ -11,6 +12,8 @@ export function RegisterPage() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' })
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+
+  usePageTitle('Sign up')
 
   if (user) return <Navigate to={user.role === 'ADMIN' ? '/admin' : next} replace />
 

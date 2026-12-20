@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { api, formatDate, formatPrice, type Order } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { OrderStatusPill } from './OrderStatusPill'
+import { usePageTitle } from '../PageTitle'
 
 export function MyOrdersPage() {
   const { user, loading } = useAuth()
@@ -15,6 +16,8 @@ export function MyOrdersPage() {
       .then(setOrders)
       .catch((err: Error) => setError(err.message))
   }, [user])
+
+  usePageTitle('My orders')
 
   if (loading) return <p className="muted">Loading…</p>
   if (!user) return <Navigate to="/login?next=/orders" replace />

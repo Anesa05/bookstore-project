@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { api, type Author } from '../api'
 import { useList } from '../hooks/useList'
+import { usePageTitle } from '../PageTitle'
 
 const empty = { name: '', bio: '' }
 
@@ -54,6 +55,8 @@ export function AuthorsPage() {
       setDeleteError(err instanceof Error ? err.message : 'Could not delete')
     }
   }
+
+  usePageTitle('Authors · Admin')
 
   return (
     <>

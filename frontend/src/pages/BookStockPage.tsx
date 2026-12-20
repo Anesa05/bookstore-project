@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, isLowStock, type Book, type StockMovement, type StockReason } from '../api'
+import { usePageTitle } from '../PageTitle'
 
 type ManualReason = Exclude<StockReason, 'SALE'>
 
@@ -75,6 +76,8 @@ export function BookStockPage() {
       setBusy(false)
     }
   }
+
+  usePageTitle(`Stock: ${book?.title ?? 'book'} · Admin`)
 
   if (loadError) {
     return (

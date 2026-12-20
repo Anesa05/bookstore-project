@@ -5,6 +5,7 @@ import { AddToCartButton } from './AddToCartButton'
 import { BookCover } from './BookCard'
 import { Reviews } from './Reviews'
 import { StockLabel } from './StockLabel'
+import { usePageTitle } from '../PageTitle'
 
 export function BookPage() {
   const { id } = useParams()
@@ -20,6 +21,8 @@ export function BookPage() {
       cancelled = true
     }
   }, [id])
+
+  usePageTitle(book?.title ?? 'Book')
 
   if (error) {
     return (

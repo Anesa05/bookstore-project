@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, formatDate, formatPrice, statusLabel, type Order, type OrderStatus, type Page } from '../api'
 import { OrderStatusPill } from '../store/OrderStatusPill'
+import { usePageTitle } from '../PageTitle'
 
 const STATUSES = Object.keys(statusLabel) as OrderStatus[]
 
@@ -15,6 +16,8 @@ export function AdminOrdersPage() {
   const [search, setSearch] = useState(query)
   // When the URL changes from outside (Back button, a link), show its search in the box
   const [seenQuery, setSeenQuery] = useState(query)
+  usePageTitle('Orders · Admin')
+
   if (query !== seenQuery) {
     setSeenQuery(query)
     if (search.trim() !== query) setSearch(query)

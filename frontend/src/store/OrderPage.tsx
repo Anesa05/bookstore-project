@@ -4,6 +4,7 @@ import { api, formatDate, formatPrice, type Order, type OrderStatus } from '../a
 import { useAuth } from '../auth/useAuth'
 import { BookCover } from './BookCard'
 import { OrderStatusPill } from './OrderStatusPill'
+import { usePageTitle } from '../PageTitle'
 
 const DELIVERY_STEPS: OrderStatus[] = ['PENDING', 'SHIPPED', 'DELIVERED']
 const PICKUP_STEPS: OrderStatus[] = ['PENDING', 'READY_FOR_PICKUP', 'PICKED_UP']
@@ -29,6 +30,8 @@ export function OrderPage() {
       .then(setOrder)
       .catch((err: Error) => setError(err.message))
   }, [id, user])
+
+  usePageTitle(order ? `Order #${order.id}` : 'Order')
 
   if (loading) return <p className="muted">Loading…</p>
   if (!user) return <Navigate to={`/login?next=/orders/${id}`} replace />

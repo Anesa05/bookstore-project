@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api, formatDate, formatPrice, type Order, type OrderStatus } from '../api'
 import { OrderStatusPill } from '../store/OrderStatusPill'
+import { usePageTitle } from '../PageTitle'
 
 const actionLabel: Partial<Record<OrderStatus, string>> = {
   SHIPPED: 'Mark as shipped',
@@ -41,6 +42,8 @@ export function AdminOrderPage() {
       setBusy(false)
     }
   }
+
+  usePageTitle(order ? `Order #${order.id} · Admin` : 'Order · Admin')
 
   if (!order) {
     return error ? (

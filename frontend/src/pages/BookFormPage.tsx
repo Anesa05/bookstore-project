@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, type Author, type Book, type Genre } from '../api'
 import { useList } from '../hooks/useList'
+import { usePageTitle } from '../PageTitle'
 
 /** Form values are kept as text while typing, and turned into numbers on save. */
 interface FormState {
@@ -118,6 +119,8 @@ export function BookFormPage() {
       setError(err instanceof Error ? err.message : 'Could not delete')
     }
   }
+
+  usePageTitle(isNew ? 'New book · Admin' : `Edit ${book?.title ?? 'book'} · Admin`)
 
   if (loadError) {
     return (

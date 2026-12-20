@@ -5,6 +5,7 @@ import { useAuth } from '../auth/useAuth'
 import { emptyCard, validateCard, type CardValues } from './card'
 import { CardForm } from './CardForm'
 import { useCart } from './cartContext'
+import { usePageTitle } from '../PageTitle'
 
 /** A short pause, so paying feels like talking to a bank. */
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -38,6 +39,8 @@ export function CheckoutPage() {
   const [showErrors, setShowErrors] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  usePageTitle('Checkout')
 
   if (loading) return <p className="muted">Loading…</p>
   if (!user) return <Navigate to="/login?next=/checkout" replace />

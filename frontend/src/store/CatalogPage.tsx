@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { api, type Book, type Genre, type Page } from '../api'
 import { useList } from '../hooks/useList'
 import { BookCard } from './BookCard'
+import { usePageTitle } from '../PageTitle'
 
 const PAGE_SIZE = 12
 const SORTS = [
@@ -59,6 +60,8 @@ export function CatalogPage() {
 
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1
   const hasFilters = !!(search || genre || params.get('minPrice') || params.get('maxPrice'))
+
+  usePageTitle('Shop')
 
   return (
     <>

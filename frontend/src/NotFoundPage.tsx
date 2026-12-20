@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
+import { usePageTitle } from './PageTitle'
 
 /** Shown for any address that isn't a page (inside the shop or the admin panel). */
 export function NotFoundPage({ admin = false }: { admin?: boolean }) {
+  usePageTitle('Page not found')
+
   return (
     <div className="card empty">
       <h1>Page not found</h1>

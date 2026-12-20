@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, formatPrice, isLowStock, type Book, type Page } from '../api'
+import { usePageTitle } from '../PageTitle'
 
 const PAGE_SIZE = 20
 
@@ -49,6 +50,8 @@ export function BooksPage() {
   }
 
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1
+
+  usePageTitle('Books · Admin')
 
   return (
     <>
