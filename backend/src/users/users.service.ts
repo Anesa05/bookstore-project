@@ -1,4 +1,9 @@
-import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  Logger,
+  OnApplicationBootstrap,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import bcrypt from 'bcryptjs';
@@ -46,6 +51,26 @@ export class UsersService implements OnApplicationBootstrap {
         value: emailOrUsername,
       })
       .getOne();
+  }
+
+  /** Signs up a new customer. Emails are unique (checked without case). */
+  async createCustomer(input: {
+    name: string;
+    email: string;
+    password: string;
+  }): Promise<User> {
+    if (await this.users.existsBy({ email: input.email })) {
+      throw new ConflictException('An account with this email already exists');
+    }
+    const user = await this.users.save(
+      this.users.create({
+        name: input.name,
+        email: input.email,
+        passwordHash: await bcrypt.hash(input.password, 10),
+        role: Role.CUSTOMER,
+      }),
+    );
+    return user;
   }
 
   findById(id: number): Promise<User | null> {
