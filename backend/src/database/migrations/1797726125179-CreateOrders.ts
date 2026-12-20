@@ -1,10 +1,10 @@
-import type { MigrationInterface, QueryRunner } from "typeorm";
+import type { MigrationInterface, QueryRunner } from 'typeorm';
 
 export class CreateOrders1797726125179 implements MigrationInterface {
-    name = 'CreateOrders1797726125179'
+  name = 'CreateOrders1797726125179';
 
-    public async up(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             CREATE TABLE \`orders\` (
                 \`id\` int NOT NULL AUTO_INCREMENT,
                 \`user_id\` int NULL,
@@ -28,7 +28,7 @@ export class CreateOrders1797726125179 implements MigrationInterface {
                 PRIMARY KEY (\`id\`)
             ) ENGINE = InnoDB
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             CREATE TABLE \`order_items\` (
                 \`id\` int NOT NULL AUTO_INCREMENT,
                 \`order_id\` int NOT NULL,
@@ -39,40 +39,39 @@ export class CreateOrders1797726125179 implements MigrationInterface {
                 PRIMARY KEY (\`id\`)
             ) ENGINE = InnoDB
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             ALTER TABLE \`orders\`
             ADD CONSTRAINT \`FK_a922b820eeef29ac1c6800e826a\` FOREIGN KEY (\`user_id\`) REFERENCES \`users\`(\`id\`) ON DELETE
             SET NULL ON UPDATE NO ACTION
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             ALTER TABLE \`order_items\`
             ADD CONSTRAINT \`FK_145532db85752b29c57d2b7b1f1\` FOREIGN KEY (\`order_id\`) REFERENCES \`orders\`(\`id\`) ON DELETE CASCADE ON UPDATE NO ACTION
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             ALTER TABLE \`order_items\`
             ADD CONSTRAINT \`FK_baed643dd2210484ceac5ec81ea\` FOREIGN KEY (\`book_id\`) REFERENCES \`books\`(\`id\`) ON DELETE RESTRICT ON UPDATE NO ACTION
         `);
-    }
+  }
 
-    public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async down(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             ALTER TABLE \`order_items\` DROP FOREIGN KEY \`FK_baed643dd2210484ceac5ec81ea\`
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             ALTER TABLE \`order_items\` DROP FOREIGN KEY \`FK_145532db85752b29c57d2b7b1f1\`
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             ALTER TABLE \`orders\` DROP FOREIGN KEY \`FK_a922b820eeef29ac1c6800e826a\`
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             DROP TABLE \`order_items\`
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             DROP INDEX \`IDX_fbfc1475fc6797244d160068cb\` ON \`orders\`
         `);
-        await queryRunner.query(`
+    await queryRunner.query(`
             DROP TABLE \`orders\`
         `);
-    }
-
+  }
 }

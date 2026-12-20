@@ -137,7 +137,9 @@ describe('Reviews (e2e)', () => {
         review(fresh.token, { rating: 3 }),
         review(fresh.token, { rating: 2 }),
       ]);
-      expect(both.map((r) => r.status).sort((a, b) => a - b)).toEqual([201, 409]);
+      expect(both.map((r) => r.status).sort((a, b) => a - b)).toEqual([
+        201, 409,
+      ]);
     } finally {
       await fresh.cleanup();
     }

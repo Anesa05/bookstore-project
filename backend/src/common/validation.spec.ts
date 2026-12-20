@@ -55,8 +55,8 @@ describe('messagesFor', () => {
   });
 
   it('treats empty text as missing', () => {
-    expect(
-      check({ name: '', authorId: 1, payment: { cvc: '123' } }),
-    ).toEqual(['Name is required']);
+    expect(check({ name: '', authorId: 1, payment: { cvc: '123' } })).toEqual([
+      'Name is required',
+    ]);
   });
 });
