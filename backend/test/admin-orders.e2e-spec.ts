@@ -179,7 +179,11 @@ describe('Admin orders (e2e)', () => {
     ).expect(200);
     expect(all.body.total).toBeGreaterThanOrEqual(4);
     const ids = all.body.items.map((o: { id: number }) => o.id);
-    expect([...ids].sort((a, b) => b - a)).toEqual(ids);
+    // Newest first by date (not by id: sample orders can be backdated)
+    const times = all.body.items.map((o: { createdAt: string }) =>
+      new Date(o.createdAt).getTime(),
+    );
+    expect([...times].sort((x, y) => y - x)).toEqual(times);
 
     const cancelled = await as(
       admin,

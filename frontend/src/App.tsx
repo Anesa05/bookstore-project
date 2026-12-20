@@ -22,6 +22,8 @@ import { CheckoutPage } from './store/CheckoutPage'
 import { MyOrdersPage } from './store/MyOrdersPage'
 import { OrderPage } from './store/OrderPage'
 import { CartProvider } from './store/CartProvider'
+import { WishlistProvider } from './store/WishlistProvider'
+import { WishlistPage } from './store/WishlistPage'
 import { CatalogPage } from './store/CatalogPage'
 import { StoreLayout } from './store/StoreLayout'
 
@@ -29,6 +31,7 @@ export default function App() {
   return (
     <AuthProvider>
       <CartProvider>
+      <WishlistProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<StoreLayout />}>
@@ -37,6 +40,7 @@ export default function App() {
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
             <Route path="cart" element={<CartPage />} />
+            <Route path="wishlist" element={<WishlistPage />} />
             <Route path="checkout" element={<CheckoutPage />} />
             <Route path="orders" element={<MyOrdersPage />} />
             <Route path="orders/:id" element={<KeyedById><OrderPage /></KeyedById>} />
@@ -65,6 +69,7 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      </WishlistProvider>
       </CartProvider>
     </AuthProvider>
   )

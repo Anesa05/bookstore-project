@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { formatPrice, type Book } from '../api'
 import { AddToCartButton } from './AddToCartButton'
 import { StockLabel } from './StockLabel'
+import { WishlistButton } from './WishlistButton'
 
 export function BookCover({ book, className = '' }: { book: Pick<Book, 'coverUrl' | 'title'>; className?: string }) {
   return book.coverUrl ? (
@@ -14,6 +15,7 @@ export function BookCover({ book, className = '' }: { book: Pick<Book, 'coverUrl
 export function BookCard({ book }: { book: Book }) {
   return (
     <div className="book-card">
+      <WishlistButton bookId={book.id} title={book.title} compact />
       <Link to={`/books/${book.id}`} className="book-card-link">
         <BookCover book={book} />
         <div className="book-card-body">

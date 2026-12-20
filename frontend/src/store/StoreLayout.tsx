@@ -42,6 +42,7 @@ export function StoreLayout() {
             </NavLink>
             {user ? (
               <>
+                <NavLink to="/wishlist">Wishlist</NavLink>
                 <NavLink to="/orders">My orders</NavLink>
                 {user.role === 'ADMIN' && <NavLink to="/admin">Admin panel</NavLink>}
                 <span className="store-user" title={user.email}>

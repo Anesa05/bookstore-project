@@ -7,6 +7,7 @@ import { BooksModule } from './books/books.module.js';
 import { CartModule } from './cart/cart.module.js';
 import { databaseOptions } from './database/database-options.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
+import { WishlistModule } from './wishlist/wishlist.module.js';
 import { GenresModule } from './genres/genres.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { ReviewsModule } from './reviews/reviews.module.js';
@@ -35,6 +36,7 @@ import { UsersModule } from './users/users.module.js';
     OrdersModule,
     ReviewsModule,
     DashboardModule,
+    WishlistModule,
   ],
 })
 export class AppModule {}

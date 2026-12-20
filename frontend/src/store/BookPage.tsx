@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, ApiError, formatPrice, type Book } from '../api'
 import { AddToCartButton } from './AddToCartButton'
+import { WishlistButton } from './WishlistButton'
 import { BookCover } from './BookCard'
 import { Reviews } from './Reviews'
 import { StockLabel } from './StockLabel'
@@ -60,6 +61,7 @@ export function BookPage() {
               </p>
             )}
             <AddToCartButton book={book} big />
+            <WishlistButton bookId={book.id} title={book.title} />
           </div>
           {book.description && <p className="description">{book.description}</p>}
           <dl className="details">

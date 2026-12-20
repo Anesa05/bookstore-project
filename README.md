@@ -16,6 +16,7 @@ Customers browse, buy and choose home delivery or in-store pickup. Staff manage 
 - Cart saved per user, with stock limits
 - Checkout with **home delivery** or **in-store pickup**, and a demo card payment (no real provider; see [Demo payment](#demo-payment))
 - Order history with a progress bar for each order
+- Wishlist: save books for later with the ♡ on any book
 - Star ratings and reviews, one per customer per book, with a "Bought here" badge for real buyers
 
 **For staff (admin panel)**
@@ -138,6 +139,8 @@ You can also log in with the emails `admin@bookstore.local` and `customer@bookst
 | GET    | `/api/books/:id/reviews` | Public | `{ average, count, breakdown, items }`. Each review says if the reviewer bought the book here (`verifiedPurchase`) |
 | POST   | `/api/books/:id/reviews` | Customer | `{ rating: 1-5, comment? }`. One review per customer per book (409 for a second) |
 | DELETE | `/api/books/:id/reviews/:reviewId` | Author or admin | Delete a review |
+| GET    | `/api/wishlist` | Logged in | My saved books, newest first: `{ items, bookIds }` |
+| PUT / DELETE | `/api/wishlist/:bookId` | Logged in | Save or unsave a book (204). Both are idempotent: doing it twice is fine |
 
 ## Demo payment
 
@@ -184,6 +187,6 @@ cd ../frontend
 npm test              # unit tests (card form helpers)
 ```
 
-What the end-to-end tests cover: login and sign-up, the catalog and filters, books, authors and genres, the stock history, the cart, checkout with the demo payment, admin orders and their status flows, walk-in sales, reviews, the dashboard numbers, and error responses. They include race tests: two buyers for the last copy, two admins cancelling the same order, and two reviews or two books with the same ISBN sent at once.
+What the end-to-end tests cover: login and sign-up, the catalog and filters, books, authors and genres, the stock history, the cart, checkout with the demo payment, admin orders and their status flows, walk-in sales, reviews, the wishlist, the dashboard numbers, and error responses. They include race tests: two buyers for the last copy, two admins cancelling the same order, and two reviews or two books with the same ISBN sent at once, and three saves of the same book to a wishlist at once.
 
 Coverage of the backend from the end-to-end tests: about **97% of lines**.

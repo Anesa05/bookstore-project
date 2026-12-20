@@ -5,6 +5,7 @@ import { CreateCartItems1797725725128 } from './1797725725128-CreateCartItems.js
 import { CreateOrders1797726125179 } from './1797726125179-CreateOrders.js';
 import { CreateReviews1797727456841 } from './1797727456841-CreateReviews.js';
 import { CreateStockMovements1797722059956 } from './1797722059956-CreateStockMovements.js';
+import { CreateWishlistItems1797736501091 } from './1797736501091-CreateWishlistItems.js';
 
 /**
  * Every migration, oldest first. After `npm run migration:generate`,
@@ -18,4 +19,5 @@ export const migrations = [
   CreateCartItems1797725725128,
   CreateOrders1797726125179,
   CreateReviews1797727456841,
+  CreateWishlistItems1797736501091,
 ];
