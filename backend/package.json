@@ -25,6 +25,7 @@
     "migration:revert": "nest build && typeorm migration:revert -d dist/database/data-source.js",
     "migration:show": "nest build && typeorm migration:show -d dist/database/data-source.js",
     "seed": "nest build && node dist/database/seed.js",
+    "seed:orders": "nest build && node dist/database/seed-orders.js",
     "test:e2e:cov": "vitest run --config ./vitest.config.e2e.ts --coverage --coverage.include=src/**/*.ts --coverage.exclude=src/database/** --coverage.exclude=**/*.spec.ts"
   },
   "dependencies": {
