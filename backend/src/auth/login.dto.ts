@@ -1,13 +1,15 @@
 import { IsString, MaxLength, MinLength } from 'class-validator';
 
+// Rules run bottom-up, and only the first failure per field is reported,
+// so the "is it there at all?" check goes last (it runs first).
 export class LoginDto {
   /** An email address or a username. */
-  @IsString()
-  @MinLength(1)
-  @MaxLength(255)
+  @MaxLength(255, { message: 'Username or email is too long' })
+  @MinLength(1, { message: 'Enter your username or email' })
+  @IsString({ message: 'Enter your username or email' })
   login: string;
 
-  @IsString()
-  @MinLength(1)
+  @MinLength(1, { message: 'Enter your password' })
+  @IsString({ message: 'Enter your password' })
   password: string;
 }
