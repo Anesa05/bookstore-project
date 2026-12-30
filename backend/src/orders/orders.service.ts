@@ -33,27 +33,31 @@ export class OrdersService {
 
   /**
    * Turns the user's cart into an order.
-   * 1. Check the cart (not empty, enough stock).
-   * 2. Take the (demo) payment, before touching the database.
-   * 3. In ONE transaction: create the order and its items (prices copied),
-   *    lower each book's stock atomically with a SALE movement, empty the cart.
-   *    If any book sold out in the meantime, everything is rolled back.
+   * Everything happens in ONE transaction, so it all succeeds or none of it does:
+   * 1. Lock the user's cart. A second checkout of the same cart (a double
+   *    click, two tabs) waits here, then finds the cart empty: one order only.
+   * 2. Check the cart (not empty, enough stock).
+   * 3. Take the (demo) payment. A real provider would be called outside the
+   *    transaction, with an idempotency key.
+   * 4. Create the order and its items (prices copied), lower each book's stock
+   *    atomically with a SALE movement, and empty the cart. If any book sold
+   *    out in the meantime, everything is rolled back.
    */
   async checkout(userId: number, dto: CheckoutDto): Promise<OrderView> {
-    const cart = await this.cartService.getCart(userId);
-    if (cart.items.length === 0) {
-      throw new BadRequestException('Your cart is empty');
-    }
-    const short = cart.items.find((i) => i.notEnoughStock);
-    if (short) {
-      throw new ConflictException(
-        `Only ${short.book.stock} left of "${short.book.title}"`,
-      );
-    }
-
-    const payment = this.payments.charge(dto.payment, cart.subtotal);
-
     const orderId = await this.dataSource.transaction(async (manager) => {
+      const cart = await this.cartService.lockCart(userId, manager);
+      if (cart.items.length === 0) {
+        throw new BadRequestException('Your cart is empty');
+      }
+      const short = cart.items.find((i) => i.notEnoughStock);
+      if (short) {
+        throw new ConflictException(
+          `Only ${short.book.stock} left of "${short.book.title}"`,
+        );
+      }
+
+      const payment = this.payments.charge(dto.payment, cart.subtotal);
+
       const order = await manager.save(
         manager.create(Order, {
           userId,

@@ -1,5 +1,8 @@
 import { IsInt, IsOptional, Max, Min } from 'class-validator';
 
+/** The most copies of one book a customer can order at once. */
+export const MAX_COPIES = 100;
+
 export class AddToCartDto {
   @IsInt()
   bookId: number;
@@ -7,14 +10,14 @@ export class AddToCartDto {
   @IsOptional()
   @IsInt()
   @Min(1)
-  @Max(100)
+  @Max(MAX_COPIES)
   quantity?: number;
 }
 
 export class UpdateCartItemDto {
   @IsInt()
   @Min(1)
-  @Max(100)
+  @Max(MAX_COPIES)
   quantity: number;
 }
 

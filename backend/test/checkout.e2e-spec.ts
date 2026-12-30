@@ -90,6 +90,22 @@ describe('Checkout and orders (e2e)', () => {
     await app.close();
   });
 
+  it('makes one order when the same cart is checked out several times at once', async () => {
+    const c = await newCustomer();
+    const book = await createBook(5, 20);
+    await addToCart(c.token, book, 2);
+
+    const pay = () =>
+      checkout(c.token, { fulfillment: 'PICKUP', payment: GOOD_CARD });
+    const results = await Promise.all([pay(), pay(), pay(), pay()]);
+
+    const statuses = results.map((r) => r.status).sort((a, b) => a - b);
+    expect(statuses).toEqual([201, 400, 400, 400]);
+    const mine = await as(c.token, http().get('/api/orders')).expect(200);
+    expect(mine.body).toHaveLength(1);
+    expect(await stockOf(book)).toBe(18);
+  });
+
   it('places a delivery order: copies prices, lowers stock, logs SALE, empties the cart', async () => {
     const c = await newCustomer();
     const a = await createBook(9.99, 5);

@@ -132,6 +132,36 @@ describe('Cart (e2e)', () => {
     ).toBe(1);
   });
 
+  it('counts every click when the same book is added several times at once', async () => {
+    const carol = await createCustomer(app);
+    const book = await createBook(5, 6);
+    const add = () =>
+      as(carol.token, http().post('/api/cart')).send({ bookId: book });
+    const results = await Promise.all(Array.from({ length: 8 }, add));
+
+    // 6 in stock: six clicks count, two are refused
+    const statuses = results.map((r) => r.status);
+    expect(statuses.filter((s) => s === 201)).toHaveLength(6);
+    expect(statuses.filter((s) => s === 409)).toHaveLength(2);
+    expect((await cartOf(carol.token)).count).toBe(6);
+    await carol.cleanup();
+  });
+
+  it('allows at most 100 copies of one book, also when added in parts', async () => {
+    const carol = await createCustomer(app);
+    const book = await createBook(5, 500);
+    const add = (quantity: number) =>
+      as(carol.token, http().post('/api/cart')).send({
+        bookId: book,
+        quantity,
+      });
+    await add(100).expect(201);
+    const res = await add(1).expect(409);
+    expect(res.body.message).toContain('at most 100 copies');
+    expect((await cartOf(carol.token)).count).toBe(100);
+    await carol.cleanup();
+  });
+
   it('refuses a book that is out of stock or does not exist', async () => {
     const book = await createBook(5, 0);
     const res = await as(alice.token, http().post('/api/cart'))

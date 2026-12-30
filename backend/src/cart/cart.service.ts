@@ -3,10 +3,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
+import { DataSource, EntityManager, Repository } from 'typeorm';
 import { Book } from '../books/book.entity.js';
-import { CartLine, CartView } from './cart.dto.js';
+import { CartLine, CartView, MAX_COPIES } from './cart.dto.js';
 import { CartItem } from './cart-item.entity.js';
 
 /** Money is added up in whole cents, so 0.1 + 0.2 never becomes 0.30000000000000004. */
@@ -15,12 +15,17 @@ const toCents = (amount: number) => Math.round(amount * 100);
 @Injectable()
 export class CartService {
   constructor(
+    @InjectDataSource() private readonly dataSource: DataSource,
     @InjectRepository(CartItem) private readonly items: Repository<CartItem>,
     @InjectRepository(Book) private readonly books: Repository<Book>,
   ) {}
 
-  async getCart(userId: number): Promise<CartView> {
-    const rows = await this.items.find({
+  /** Pass `manager` to read inside a transaction that is already running. */
+  async getCart(
+    userId: number,
+    manager: EntityManager = this.dataSource.manager,
+  ): Promise<CartView> {
+    const rows = await manager.find(CartItem, {
       where: { userId },
       relations: { book: { author: true } },
       order: { createdAt: 'ASC', id: 'ASC' },
@@ -46,20 +51,38 @@ export class CartService {
     };
   }
 
-  /** Adds copies of a book. If it is already in the cart, the quantity goes up. */
+  /**
+   * Locks the user's cart until the transaction ends (SELECT … FOR UPDATE),
+   * then reads it. Anyone else who wants to lock it waits, and then sees the
+   * cart as this transaction left it.
+   */
+  async lockCart(userId: number, manager: EntityManager): Promise<CartView> {
+    await manager.find(CartItem, {
+      where: { userId },
+      lock: { mode: 'pessimistic_write' },
+    });
+    return this.getCart(userId, manager);
+  }
+
+  /**
+   * Adds copies of a book. If it is already in the cart, the quantity goes up.
+   * The database does "insert or add" in one atomic statement, so quick double
+   * clicks are all counted. Too many copies: the transaction is rolled back.
+   */
   async add(userId: number, bookId: number, quantity = 1): Promise<CartView> {
     const book = await this.books.findOneBy({ id: bookId });
     if (!book) throw new NotFoundException('Book not found');
-    const existing = await this.items.findOneBy({ userId, bookId });
-    const wanted = (existing?.quantity ?? 0) + quantity;
-    assertInStock(book, wanted);
+    assertInStock(book, quantity);
 
-    if (existing) {
-      existing.quantity = wanted;
-      await this.items.save(existing);
-    } else {
-      await this.items.save(this.items.create({ userId, bookId, quantity }));
-    }
+    await this.dataSource.transaction(async (manager) => {
+      await manager.query(
+        `INSERT INTO cart_items (user_id, book_id, quantity) VALUES (?, ?, ?)
+         ON DUPLICATE KEY UPDATE quantity = quantity + ?`,
+        [userId, bookId, quantity, quantity],
+      );
+      const line = await manager.findOneByOrFail(CartItem, { userId, bookId });
+      assertInStock(book, line.quantity);
+    });
     return this.getCart(userId);
   }
 
@@ -98,6 +121,11 @@ function assertInStock(book: Book, quantity: number): void {
   if (quantity > book.stock) {
     throw new ConflictException(
       `Only ${book.stock} ${book.stock === 1 ? 'copy' : 'copies'} of "${book.title}" in stock`,
+    );
+  }
+  if (quantity > MAX_COPIES) {
+    throw new ConflictException(
+      `You can order at most ${MAX_COPIES} copies of "${book.title}"`,
     );
   }
 }
