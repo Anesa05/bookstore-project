@@ -1,6 +1,7 @@
 /**
  * Demo catalog for `npm run seed`. Real books and real ISBNs, with short
- * descriptions written for this project. Covers come from Open Library.
+ * descriptions written for this project. Cover photos are linked from Google
+ * Books and Open Library, not copied into this project.
  * A stock below 5 (the default low-stock level) shows up as "low stock".
  */
 export interface SeedBook {
@@ -432,5 +433,25 @@ export const seedBooks: SeedBook[] = [
   },
 ];
 
+/** Google Books has no usable photo of these editions, so another one is linked. */
+const COVER_OVERRIDES: Record<string, string> = {
+  // The Hobbit
+  '9780547928227': 'https://covers.openlibrary.org/b/id/15779151-L.jpg',
+  // The Great Gatsby
+  '9780743273565': googleCover('9780141182636'),
+  // Murder on the Orient Express
+  '9780062693662': googleCover('9780062073501'),
+  // Sapiens
+  '9780062316097': googleCover('9781846558238'),
+  // A Brief History of Time
+  '9780553380163': 'https://covers.openlibrary.org/b/id/15771498-L.jpg',
+  // Matilda
+  '9780142410370': 'https://covers.openlibrary.org/b/id/15779160-L.jpg',
+};
+
+function googleCover(isbn: string): string {
+  return `https://books.google.com/books/content?vid=ISBN${isbn}&printsec=frontcover&img=1&zoom=1&fife=w480`;
+}
+
 export const coverUrl = (isbn: string) =>
-  `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`;
+  COVER_OVERRIDES[isbn] ?? googleCover(isbn);

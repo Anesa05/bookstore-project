@@ -1,14 +1,25 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatPrice, type Book } from '../api'
 import { AddToCartButton } from './AddToCartButton'
 import { StockLabel } from './StockLabel'
 import { WishlistButton } from './WishlistButton'
 
+/**
+ * A book's cover. Photos come from another website and can be slow or missing,
+ * so a plain cover with the title is always there, and the photo loads on top.
+ */
 export function BookCover({ book, className = '' }: { book: Pick<Book, 'coverUrl' | 'title'>; className?: string }) {
-  return book.coverUrl ? (
-    <img className={`cover ${className}`} src={book.coverUrl} alt={`Cover of ${book.title}`} loading="lazy" />
-  ) : (
-    <div className={`cover cover-placeholder ${className}`}>{book.title}</div>
+  const [brokenUrl, setBrokenUrl] = useState<string | null>(null)
+  return (
+    <div className={`cover ${className}`} role="img" aria-label={`Cover of ${book.title}`}>
+      <span className="cover-title" aria-hidden="true">
+        {book.title}
+      </span>
+      {book.coverUrl && book.coverUrl !== brokenUrl && (
+        <img src={book.coverUrl} alt="" loading="lazy" onError={() => setBrokenUrl(book.coverUrl)} />
+      )}
+    </div>
   )
 }
 
