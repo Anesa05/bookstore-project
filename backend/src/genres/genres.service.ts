@@ -27,14 +27,14 @@ export class GenresService {
   }
 
   async create(dto: GenreDto): Promise<Genre> {
-    const name = dto.name.trim();
+    const name = dto.name;
     await this.assertNameFree(name);
     return this.genres.save(this.genres.create({ name }));
   }
 
   async update(id: number, dto: GenreDto): Promise<Genre> {
     const genre = await this.findOne(id);
-    const name = dto.name.trim();
+    const name = dto.name;
     await this.assertNameFree(name, id);
     genre.name = name;
     return this.genres.save(genre);

@@ -35,6 +35,27 @@ describe('Error responses (e2e)', () => {
     expect(bad.body).toMatchObject({ statusCode: 400 });
   });
 
+  it('refuses blank names, impossible prices and huge page numbers', async () => {
+    for (const path of ['/api/genres', '/api/authors']) {
+      const res = await as(http().post(path)).send({ name: '   ' }).expect(400);
+      expect(res.body.message).toEqual(['Name is required']);
+    }
+    const book = await as(http().post('/api/books'))
+      .send({
+        title: 'Too expensive',
+        isbn: randomIsbn13(),
+        price: 10000,
+        authorId: 1,
+        genreId: 1,
+      })
+      .expect(400);
+    expect(book.body.message).toEqual(['Price can be at most 9999.99']);
+    await http().get('/api/books?page=99999999999999999999').expect(400);
+    await as(http().get('/api/admin/orders?page=99999999999999999999')).expect(
+      400,
+    );
+  });
+
   it('turns a database race into a 409, not a 500', async () => {
     const tag = uniq();
     const authorId = (

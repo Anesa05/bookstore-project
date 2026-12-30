@@ -18,6 +18,9 @@ export const BOOK_SORTS = [
 ] as const;
 export type BookSort = (typeof BOOK_SORTS)[number];
 
+/** Far beyond any real page. Without a limit, a huge number breaks the SQL. */
+export const MAX_PAGE = 100_000;
+
 /** Query string for GET /api/books. Values arrive as strings, so @Type converts them. */
 export class BookQueryDto {
   /** Matches the title or the author's name. */
@@ -52,6 +55,7 @@ export class BookQueryDto {
   @Type(() => Number)
   @IsInt()
   @Min(1)
+  @Max(MAX_PAGE)
   page: number = 1;
 
   @IsOptional()

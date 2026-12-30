@@ -28,13 +28,13 @@ export class AuthorsService {
 
   create(dto: AuthorDto): Promise<Author> {
     return this.authors.save(
-      this.authors.create({ name: dto.name.trim(), bio: dto.bio ?? null }),
+      this.authors.create({ name: dto.name, bio: dto.bio ?? null }),
     );
   }
 
   async update(id: number, dto: AuthorDto): Promise<Author> {
     const author = await this.findOne(id);
-    author.name = dto.name.trim();
+    author.name = dto.name;
     author.bio = dto.bio ?? null;
     return this.authors.save(author);
   }

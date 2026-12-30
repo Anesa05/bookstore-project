@@ -16,6 +16,12 @@ const trim = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
 
 /**
+ * Keeps every order total inside the DECIMAL(10,2) column. Outside strict mode
+ * MySQL would quietly store a too-large total as 99999999.99.
+ */
+const MAX_PRICE = 9999.99;
+
+/**
  * Body for replacing a book with PUT. It has no stock field: stock is only
  * changed through stock movements, so every change has a history.
  */
@@ -39,7 +45,7 @@ export class BookDto {
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)
-  @Max(99999999)
+  @Max(MAX_PRICE, { message: 'Price can be at most 9999.99' })
   price: number;
 
   @IsOptional()

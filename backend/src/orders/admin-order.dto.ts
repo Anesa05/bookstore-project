@@ -8,6 +8,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { MAX_PAGE } from '../books/book-query.dto.js';
 import { OrderChannel, OrderStatus } from './order.entity.js';
 
 export class AdminOrderQueryDto {
@@ -32,6 +33,7 @@ export class AdminOrderQueryDto {
   @Type(() => Number)
   @IsInt()
   @Min(1)
+  @Max(MAX_PAGE)
   page: number = 1;
 
   @IsOptional()
