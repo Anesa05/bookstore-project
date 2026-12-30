@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { UsersModule } from '../users/users.module.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
@@ -11,6 +12,16 @@ import { JwtStrategy } from './jwt.strategy.js';
   imports: [
     UsersModule,
     PassportModule,
+    // Per IP address and route. Read on each request, so tests can change it.
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          ttl: 60_000,
+          limit: () => Number(process.env.AUTH_RATE_LIMIT ?? 10),
+        },
+      ],
+      errorMessage: 'Too many attempts. Wait a minute and try again.',
+    }),
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({

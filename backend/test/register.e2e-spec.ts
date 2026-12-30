@@ -88,6 +88,10 @@ describe('Register (e2e)', () => {
       .expect(400);
     await http()
       .post('/api/auth/register')
+      .send({ ...ok, password: 'ë'.repeat(40) }) // 80 bytes: bcrypt would cut it
+      .expect(400);
+    await http()
+      .post('/api/auth/register')
       .send({ ...ok, email: 'not-an-email' })
       .expect(400);
     await http()

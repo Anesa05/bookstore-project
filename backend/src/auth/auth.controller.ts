@@ -8,6 +8,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import { PublicUser } from '../users/user.entity.js';
 import { UsersService } from '../users/users.service.js';
 import { AuthService } from './auth.service.js';
@@ -24,6 +25,7 @@ export class AuthController {
   ) {}
 
   @Post('login')
+  @UseGuards(ThrottlerGuard) // slows down password guessing
   @HttpCode(200)
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto.login, dto.password);
@@ -31,6 +33,7 @@ export class AuthController {
 
   /** Sign up as a customer. Answers like login: a token and the user. */
   @Post('register')
+  @UseGuards(ThrottlerGuard)
   register(@Body() dto: RegisterDto) {
     return this.authService.register(dto);
   }

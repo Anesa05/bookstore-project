@@ -6,6 +6,9 @@ import { UsersService } from '../users/users.service.js';
 import { JwtPayload } from './jwt-payload.js';
 import { RegisterDto } from './register.dto.js';
 
+/** Compared against when the user doesn't exist. Nobody's password. */
+const DUMMY_HASH = bcrypt.hashSync('no-such-user', 10);
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -19,8 +22,9 @@ export class AuthService {
   ): Promise<{ accessToken: string; user: PublicUser }> {
     const user = await this.usersService.findForLogin(emailOrUsername);
     // Same error for "no such user" and "wrong password", so attackers
-    // cannot find out which accounts exist.
-    const ok = user && (await bcrypt.compare(password, user.passwordHash));
+    // cannot find out which accounts exist. A missing user is compared with a
+    // dummy hash, so the answer takes equally long too.
+    const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
     if (!user || !ok) {
       throw new UnauthorizedException('Invalid login or password');
     }
