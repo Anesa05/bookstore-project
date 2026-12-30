@@ -38,7 +38,7 @@ Customers browse, buy and choose home delivery or in-store pickup. Staff manage 
 | ![New sale at the counter](docs/screenshots/admin-new-sale.jpg) | ![Stock history of a book](docs/screenshots/admin-stock-history.jpg) |
 | Walk-in sale at the counter | Stock history of a book |
 | ![Book page](docs/screenshots/shop-book.jpg) | ![Checkout](docs/screenshots/shop-checkout.jpg) |
-| Book page with reviews | Checkout with the demo card |
+| Book page | Checkout with the demo card |
 
 ## Design choices worth knowing
 
@@ -196,6 +196,6 @@ cd ../frontend
 npm test              # unit tests (card form helpers)
 ```
 
-What the end-to-end tests cover: login and sign-up, the catalog and filters, books, authors and genres, the stock history, the cart, checkout with the demo payment, admin orders and their status flows, walk-in sales, reviews, the wishlist, the dashboard numbers, and error responses. They include race tests: two buyers for the last copy, two admins cancelling the same order, and two reviews or two books with the same ISBN sent at once, three saves of the same book to a wishlist at once, the same cart checked out four times at once, and eight quick clicks on "Add to cart".
+What the end-to-end tests cover: login and sign-up, the catalog and filters, books, authors and genres, the stock history, the cart, checkout with the demo payment, admin orders and their status flows, walk-in sales, reviews, the wishlist, the dashboard numbers, and error responses. They include race tests: two buyers for the last copy, two admins cancelling the same order, two reviews or two books with the same ISBN sent at once, three saves of the same book to a wishlist at once, the same cart checked out four times at once, and eight quick clicks on "Add to cart".
 
-Coverage of the backend from the end-to-end tests: about **97% of lines**.
+Coverage of the backend from the end-to-end tests: about **96% of lines**.

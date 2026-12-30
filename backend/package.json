@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "0.0.1",
-  "description": "",
+  "description": "REST API of the bookstore: NestJS, TypeORM and MySQL",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
