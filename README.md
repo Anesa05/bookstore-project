@@ -40,11 +40,13 @@ Customers browse, buy and choose home delivery or in-store pickup. Staff manage 
 
 ## Design choices worth knowing
 
-- **One place changes stock.** Every change (sale, delivery, cancel, correction) goes through `StockService.adjust()`: a conditional `UPDATE ... WHERE stock + change >= 0` plus a history row, in one transaction. Two buyers can't both get the last copy, and the history always adds up to the stock.
+- **One place changes stock.** Every change (sale, delivery, cancel, correction) goes through `StockService.adjust()`: a conditional `UPDATE ... WHERE stock >= amount` plus a history row, in one transaction. Two buyers can't both get the last copy, and the history always adds up to the stock.
+- **One cart makes one order.** Checkout locks the cart lines (`SELECT ... FOR UPDATE`) inside its transaction, so a double click or a second tab waits, then finds the cart empty. Adding to the cart is one atomic "insert or add" statement, so quick clicks are all counted.
 - **Status flows are a table**, not scattered `if`s (`orders/order-status.ts`). The API tells the admin screen which next steps are allowed, so the buttons and the rules never disagree.
 - **Orders keep a copy** of each book's title and price, so old orders don't change when a book is edited.
 - **Money is added up in cents**, never with floating-point euros.
 - **Migrations, not `synchronize`**: the schema changes only through reviewed TypeORM migrations.
+- **Careful logins.** Login and sign-up are rate limited per IP address, a missing account takes as long to answer as a wrong password, and the user's role is read from the database on every request, so a removed account or role stops working at once.
 - **One error format**: every validation error is one clear message per field, and database errors (duplicates, books still in orders) become 409/400 instead of 500.
 
 ## How it was built with AI
@@ -58,7 +60,7 @@ The project was built with an AI coding assistant (Claude Code), with me in char
 
 ## Tech stack
 
-- **Backend:** NestJS 12 (TypeScript), TypeORM, MySQL/MariaDB, JWT with Passport, bcrypt, class-validator
+- **Backend:** NestJS 12 (TypeScript), TypeORM, MySQL/MariaDB, JWT with Passport, bcrypt, class-validator, Helmet, OpenAPI (Swagger)
 - **Frontend:** React 19, Vite, React Router
 - **Tests:** Vitest + Supertest (end-to-end API tests against a real database), Vitest unit tests
 
@@ -81,7 +83,7 @@ You need Node.js 22+ and a MySQL or MariaDB server (for example from XAMPP).
    ```bash
    cd backend
    cp .env.example .env      # then set JWT_SECRET to a long random string
-   npm install --legacy-peer-deps
+   npm install
    npm run seed              # optional: demo books, authors, genres and a demo customer
    npm run seed:orders       # optional: a month of sample sales and reviews
    npm run start:dev         # http://localhost:3000/api
@@ -90,7 +92,7 @@ You need Node.js 22+ and a MySQL or MariaDB server (for example from XAMPP).
 3. Frontend:
    ```bash
    cd frontend
-   npm install --legacy-peer-deps
+   npm install
    npm run dev               # http://localhost:5173
    ```
 
@@ -103,16 +105,19 @@ You need Node.js 22+ and a MySQL or MariaDB server (for example from XAMPP).
 
 You can also log in with the emails `admin@bookstore.local` and `customer@bookstore.local`. The demo customer is created by `npm run seed`.
 
-`npm run seed` adds 31 real books (with covers from Open Library), 26 authors and 8 genres. Some books are below their low-stock level on purpose. It is safe to run again: it only adds what is missing and never changes existing rows.
+`npm run seed` adds 31 real books (cover photos are linked from Google Books and Open Library), 26 authors and 8 genres. Some books are below their low-stock level on purpose. It is safe to run again: it only adds what is missing and never changes existing rows.
 
 `npm run seed:orders` adds a month of sample sales (online delivery, pickup and walk-in), in realistic statuses, from 4 sample readers (`lena@bookstore.local` and others, password `reader123`), plus some reviews. Every sale goes through the stock service, so the stock history stays correct. It runs only once.
 
 ## API
 
+Interactive docs, generated from the code: start the backend and open http://localhost:3000/api/docs. You can log in and try every route there.
+
 | Method | Path               | Access | Description                        |
 | ------ | ------------------ | ------ | ---------------------------------- |
 | POST   | `/api/auth/register` | Public | `{ name, email, password }` → creates a customer, returns JWT + user (409 if the email is taken) |
 | POST   | `/api/auth/login`  | Public | `{ login, password }` → JWT + user |
+| GET    | `/api/health`      | Public | `{ status: "ok" }` if the API can reach its database |
 | GET    | `/api/auth/me`     | Logged in | The current user                |
 | GET    | `/api/admin/users` | Admin  | List all users                     |
 | GET    | `/api/authors`, `/api/authors/:id` | Public | List authors, or get one |
@@ -187,6 +192,6 @@ cd ../frontend
 npm test              # unit tests (card form helpers)
 ```
 
-What the end-to-end tests cover: login and sign-up, the catalog and filters, books, authors and genres, the stock history, the cart, checkout with the demo payment, admin orders and their status flows, walk-in sales, reviews, the wishlist, the dashboard numbers, and error responses. They include race tests: two buyers for the last copy, two admins cancelling the same order, and two reviews or two books with the same ISBN sent at once, and three saves of the same book to a wishlist at once.
+What the end-to-end tests cover: login and sign-up, the catalog and filters, books, authors and genres, the stock history, the cart, checkout with the demo payment, admin orders and their status flows, walk-in sales, reviews, the wishlist, the dashboard numbers, and error responses. They include race tests: two buyers for the last copy, two admins cancelling the same order, and two reviews or two books with the same ISBN sent at once, three saves of the same book to a wishlist at once, the same cart checked out four times at once, and eight quick clicks on "Add to cart".
 
 Coverage of the backend from the end-to-end tests: about **97% of lines**.
