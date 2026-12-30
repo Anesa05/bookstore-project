@@ -169,10 +169,10 @@ export class ApiError extends Error {
   }
 }
 
-/** Small fetch wrapper: adds the JWT and turns error responses into ApiError. */
 /** Fired when a logged-in request gets 401 (the login expired). AuthProvider listens. */
 export const SESSION_EXPIRED_EVENT = 'bookstore:session-expired'
 
+/** Small fetch wrapper: adds the JWT and turns error responses into ApiError. */
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = tokenStore.get()
   let res: Response

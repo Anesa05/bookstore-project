@@ -1,0 +1,12 @@
+/** The whole admin panel. App.tsx loads it on demand, so shoppers never download it. */
+export { AdminLayout } from './AdminLayout'
+export { AdminOrderPage } from './AdminOrderPage'
+export { AdminOrdersPage } from './AdminOrdersPage'
+export { AuthorsPage } from './AuthorsPage'
+export { BookFormPage } from './BookFormPage'
+export { BookStockPage } from './BookStockPage'
+export { BooksPage } from './BooksPage'
+export { DashboardPage } from './DashboardPage'
+export { GenresPage } from './GenresPage'
+export { NewSalePage } from './NewSalePage'
+export { UsersPage } from './UsersPage'

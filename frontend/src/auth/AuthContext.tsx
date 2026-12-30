@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { api, SESSION_EXPIRED_EVENT, tokenStore, type User } from '../api'
+import { api, ApiError, SESSION_EXPIRED_EVENT, tokenStore, type User } from '../api'
 import { AuthContext } from './useAuth'
+
+/** How long to wait before asking again who we are, if the server didn't answer. */
+const RETRY_MS = 5000
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
@@ -18,13 +21,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
   }, [])
 
-  // On page load, if a token is saved, ask the backend who we are
+  // On page load, if a token is saved, ask the backend who we are.
+  // Only a 401 ends the login (api() handles it). If the server is down or
+  // restarting, keep the token and try again, so nobody is logged out by it.
   useEffect(() => {
-    if (!tokenStore.get()) return
-    api<User>('/auth/me')
-      .then(setUser)
-      .catch(() => tokenStore.clear())
-      .finally(() => setLoading(false))
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let cancelled = false
+    async function restore() {
+      if (!tokenStore.get()) return setLoading(false)
+      try {
+        const me = await api<User>('/auth/me')
+        if (!cancelled) setUser(me)
+      } catch (err) {
+        const refused = err instanceof ApiError && err.status === 401
+        if (!cancelled && !refused) timer = setTimeout(restore, RETRY_MS)
+      }
+      if (!cancelled) setLoading(false)
+    }
+    void restore()
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
   }, [])
 
   const login = useCallback(async (login: string, password: string) => {

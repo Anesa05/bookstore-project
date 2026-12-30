@@ -4,6 +4,9 @@ import { api, type Author, type Book, type Genre } from '../api'
 import { useList } from '../hooks/useList'
 import { usePageTitle } from '../PageTitle'
 
+/** Next year: books are announced before they come out. */
+const MAX_YEAR = new Date().getFullYear() + 1
+
 /** Form values are kept as text while typing, and turned into numbers on save. */
 interface FormState {
   title: string
@@ -179,11 +182,11 @@ export function BookFormPage() {
             <span>
               Published year <span className="muted small">(optional)</span>
             </span>
-            <input type="number" value={form.publishedYear} onChange={set('publishedYear')} min={1000} max={2100} />
+            <input type="number" value={form.publishedYear} onChange={set('publishedYear')} min={1000} max={MAX_YEAR} />
           </label>
           <label>
             Price (€)
-            <input type="number" value={form.price} onChange={set('price')} min={0} step="0.01" required />
+            <input type="number" value={form.price} onChange={set('price')} min={0} max={9999.99} step="0.01" required />
           </label>
           <label>
             <span>
