@@ -1,7 +1,5 @@
 # Bookstore
 
-[![CI](https://github.com/Anesa05/bookstore-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Anesa05/bookstore-project/actions/workflows/ci.yml)
-
 A full-stack bookstore that sells **online and in a real shop**: a NestJS REST API with a MySQL database, and a React frontend for customers and for the shop's staff.
 
 Customers browse, buy and choose home delivery or in-store pickup. Staff manage the books, ring up walk-in sales at the counter, move orders through their status, and see every copy that came in or went out.
