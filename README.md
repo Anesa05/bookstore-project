@@ -1,5 +1,7 @@
 # Bookstore
 
+[![CI](https://github.com/Anesa05/bookstore-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Anesa05/bookstore-project/actions/workflows/ci.yml)
+
 A full-stack bookstore that sells **online and in a real shop**: a NestJS REST API with a MySQL database, and a React frontend for customers and for the shop's staff.
 
 Customers browse, buy and choose home delivery or in-store pickup. Staff manage the books, ring up walk-in sales at the counter, move orders through their status, and see every copy that came in or went out.
@@ -179,6 +181,8 @@ npm run migration:generate -- src/database/migrations/AddBooks
 XAMPP ships MariaDB, so `DB_TYPE` defaults to `mariadb`. Set `DB_TYPE=mysql` for a real MySQL server.
 
 ## Tests
+
+Every push to `main` runs all the checks below in GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)): formatting, lint, builds, unit tests, and the end-to-end tests against an empty MariaDB that the migrations and the seed fill first.
 
 The end-to-end tests start the real API against the real database (MySQL must be running). Each test creates its own data and removes it afterwards.
 
